@@ -1,6 +1,6 @@
 import React from "react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { pricingFactors } from "@/data/pricingData";
+import type { PricingFactor } from "@/data/pricingData";
 import {
   Scissors,
   Sparkles,
@@ -10,7 +10,7 @@ import {
   Maximize2,
 } from "lucide-react";
 
-export const PricingFactors: React.FC = () => {
+export const PricingFactors = ({ factors }: { factors: PricingFactor[] }) => {
   const factorIcons = [
     <Scissors key={0} className="w-5 h-5 text-wine" />,
     <Sparkles key={1} className="w-5 h-5 text-wine" />,
@@ -38,7 +38,7 @@ export const PricingFactors: React.FC = () => {
 
         {/* 6 Factors Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pricingFactors.map((factor, idx) => (
+          {factors.map((factor, idx) => (
             <div
               key={idx}
               className="bg-cream/60 rounded-2xl p-6 border border-rose-soft/60 shadow-xs flex flex-col justify-start"

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { galleryItems, GalleryItem } from "@/data/galleryData";
+import { GalleryItem } from "@/data/galleryData";
 import { GalleryCard } from "./GalleryCard";
 import { GalleryFilterBar } from "./GalleryFilterBar";
 import { StitchingDetailsModal } from "./StitchingDetailsModal";
@@ -11,28 +11,11 @@ import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Reveal } from "@/components/ui/Reveal";
 import { Scissors } from "lucide-react";
 
-export const GalleryGrid = ({ dbItems }: { dbItems?: any[] }) => {
+export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const itemsToUse = (dbItems && dbItems.length > 0 ? dbItems.map((dbItem: any) => ({
-    id: dbItem.id,
-    sampleCode: dbItem.sample_code || `REF-${dbItem.id.substring(0, 5).toUpperCase()}`,
-    title: dbItem.title || "Custom Tailored Design",
-    description: dbItem.description || "",
-    imageUrl: dbItem.image_url,
-    src: dbItem.image_url,
-    category: dbItem.categories?.slug || "all",
-    categoryLabel: dbItem.categories?.name || "Bespoke Design",
-    fabric: dbItem.fabric || "Silk",
-    fabricBadge: dbItem.fabric ? dbItem.fabric.toUpperCase() : "CUSTOM TAILORED",
-    occasion: dbItem.occasion || "Festive",
-    featureTag: dbItem.sample_code || "Tailored Pattern",
-    structuralHighlights: [
-      "Custom paper pattern drafted to individual measurements",
-      "Pure cotton voile inner lining for breathable comfort"
-    ]
-  })) : galleryItems) as any[];
+  const itemsToUse = dbItems;
 
   // Read initial category from URL query or default to 'all'
   const categoryParam = searchParams.get("category");
@@ -41,6 +24,7 @@ export const GalleryGrid = ({ dbItems }: { dbItems?: any[] }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [selectedFabric, setSelectedFabric] = useState<string>("all");
   const [selectedOccasion, setSelectedOccasion] = useState<string>("all");
+  const [visibleCount, setVisibleCount] = useState(24);
   const [selectedItemForModal, setSelectedItemForModal] = useState<GalleryItem | null>(null);
 
   // Sync state if URL search param changes
@@ -54,42 +38,39 @@ export const GalleryGrid = ({ dbItems }: { dbItems?: any[] }) => {
 
   // Handle category change and reflect in URL query
   const handleSelectCategory = (cat: string) => {
+    setVisibleCount(24);
     setSelectedCategory(cat);
     if (cat === "all") {
       router.push("/gallery", { scroll: false });
     } else {
-      router.push(`/gallery?category=${cat}`, { scroll: false });
+      router.push(`/gallery?category=${encodeURIComponent(cat)}`, { scroll: false });
     }
   };
 
   const handleResetFilters = () => {
     setSelectedCategory("all");
+    setVisibleCount(24);
     setSelectedFabric("all");
     setSelectedOccasion("all");
     router.push("/gallery", { scroll: false });
   };
 
-  // Compute counts for each category
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {
-      all: itemsToUse.length,
-      bridal: 0,
-      "aari-work": 0,
-      embroidery: 0,
-      scallop: 0,
-      "designer-blouses": 0,
-    };
-    itemsToUse.forEach((item: any) => {
-      if (counts[item.category] !== undefined) {
-        counts[item.category]++;
-      }
-    });
-    return counts;
+  const categories = useMemo(() => {
+    const options = new Map<string, { id: string; label: string; count: number }>();
+    for (const item of itemsToUse) {
+      if (!item.category) continue;
+      const current = options.get(item.category);
+      if (current) current.count++;
+      else options.set(item.category, { id: item.category, label: item.categoryLabel, count: 1 });
+    }
+    return [{ id: "all", label: "All Works", count: itemsToUse.length }, ...options.values()];
   }, [itemsToUse]);
+  const fabrics = [...new Set(itemsToUse.map(({ fabric }) => fabric).filter(Boolean))].sort();
+  const occasions = [...new Set(itemsToUse.map(({ occasion }) => occasion).filter(Boolean))].sort();
 
   // Filtered items logic
   const filteredItems = useMemo(() => {
-    return itemsToUse.filter((item: any) => {
+    return itemsToUse.filter((item) => {
       const matchCategory =
         selectedCategory === "all" || item.category === selectedCategory;
       const matchFabric =
@@ -113,19 +94,19 @@ export const GalleryGrid = ({ dbItems }: { dbItems?: any[] }) => {
         selectedCategory={selectedCategory}
         onSelectCategory={handleSelectCategory}
         selectedFabric={selectedFabric}
-        onSelectFabric={setSelectedFabric}
+        onSelectFabric={(value) => { setSelectedFabric(value); setVisibleCount(24); }}
         selectedOccasion={selectedOccasion}
-        onSelectOccasion={setSelectedOccasion}
+        onSelectOccasion={(value) => { setSelectedOccasion(value); setVisibleCount(24); }}
         onResetFilters={handleResetFilters}
         isFiltered={isFiltered}
-        categoryCounts={categoryCounts}
+        categories={categories} fabrics={fabrics} occasions={occasions}
       />
 
       {/* Grid of Design Cards */}
       <div className="py-8 animate-in fade-in duration-500 ease-out">
         {filteredItems.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredItems.map((item, index) => (
+            {filteredItems.slice(0, visibleCount).map((item, index) => (
               <Reveal key={item.id} delay={Math.min(index * 100, 500)}>
                 <GalleryCard
                   item={item}
@@ -144,7 +125,7 @@ export const GalleryGrid = ({ dbItems }: { dbItems?: any[] }) => {
               No Matching Portfolio Patterns Found
             </h3>
             <p className="text-xs sm:text-sm text-charcoal-light font-sans leading-relaxed mb-6">
-              There are currently no pattern references matching your active fabric and occasion filter combination.
+              There are currently no pattern references matching your selected filters.
             </p>
             <button
               onClick={handleResetFilters}
@@ -155,6 +136,12 @@ export const GalleryGrid = ({ dbItems }: { dbItems?: any[] }) => {
           </div>
         )}
       </div>
+
+      {filteredItems.length > visibleCount && (
+        <div className="mb-8 text-center">
+          <button type="button" onClick={() => setVisibleCount((count) => count + 24)} className="rounded-lg border border-wine px-5 py-2.5 text-sm font-semibold text-wine">Load more designs</button>
+        </div>
+      )}
 
       {/* Custom Inquiry Callout */}
       <GalleryInquiryCTA />

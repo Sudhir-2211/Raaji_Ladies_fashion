@@ -1,9 +1,7 @@
-"use client";
-
 import React from "react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { dressMakingStages } from "@/data/homeData";
+import { contentDefaults } from "@/data/editorial";
 import { Package, FileText, Compass, Scissors, CheckCircle2 } from "lucide-react";
 import { clsx } from "clsx";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,14 +14,14 @@ const stageIconMap: Record<string, React.ReactNode> = {
   CheckCircle2: <CheckCircle2 className="w-5 h-5" />,
 };
 
-export const DressMakingJourney: React.FC = () => {
+export const DressMakingJourney = ({ home }: { home: typeof contentDefaults.home }) => {
   return (
     <SectionContainer bg="blush" padding="lg" className="border-b border-rose-soft/40 relative overflow-hidden">
       <Reveal delay={0}>
         <SectionHeading
           eyebrow="STEP-BY-STEP CRAFTSMANSHIP"
-          title="The Bespoke Dress-Making Journey"
-          description="From your raw, unstitched fabric to a carefully crafted custom garment."
+          title={home.journeyHeading}
+          description={home.journeyDescription}
           align="center"
         />
       </Reveal>
@@ -37,7 +35,7 @@ export const DressMakingJourney: React.FC = () => {
 
         {/* 5 Stages Grid */}
         <div className="grid grid-cols-5 gap-4 relative z-10">
-          {dressMakingStages.map((stage, idx) => {
+          {home.dressMakingStages.map((stage, idx) => {
             return (
               <Reveal key={stage.step} delay={idx * 150}>
                 <div
@@ -77,7 +75,7 @@ export const DressMakingJourney: React.FC = () => {
 
       {/* Mobile Vertical Timeline */}
       <div className="block lg:hidden relative ml-2 pl-7 border-l-2 border-wine/20 space-y-6 my-4 pr-1">
-        {dressMakingStages.map((stage, idx) => {
+        {home.dressMakingStages.map((stage, idx) => {
           return (
             <Reveal key={stage.step} delay={idx * 150}>
               <div

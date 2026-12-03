@@ -42,7 +42,7 @@ export const faqItems: FAQItem[] = [
     category: "fabric",
     question: "How much fabric should I bring?",
     answer:
-      "Fabric requirements depend on the garment design, sleeve style, and size. General meterage guidelines are available in our Fabric Meterage Guide on the Services page. Fabric requirements can be discussed when you bring your material to the shop.",
+      "Fabric requirements depend on the garment design, sleeve style, and size. Our Services page explains what to bring. Fabric requirements can be discussed when you bring your material to the shop.",
   },
   {
     id: "fabric-lining",
@@ -213,6 +213,6 @@ export const faqItems: FAQItem[] = [
     category: "visit",
     question: "How can I prepare before visiting the shop?",
     answer:
-      "Review the Fabric Meterage Guide, save any design references you like, and bring your fabric and any useful reference material when visiting the shop.",
+      "Review the fabric guidance, save any design references you like, and bring your fabric and any useful reference material when visiting the shop.",
   },
 ];

@@ -1,10 +1,10 @@
 import React from "react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { preparationSteps } from "@/data/pricingData";
+import type { PreparationStep } from "@/data/pricingData";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const PricingPreparationChecklist: React.FC = () => {
+export const PricingPreparationChecklist = ({ steps }: { steps: PreparationStep[] }) => {
   return (
     <SectionContainer bg="blush" padding="md" className="border-b border-rose-soft/40">
       <div className="max-w-6xl mx-auto">
@@ -23,7 +23,7 @@ export const PricingPreparationChecklist: React.FC = () => {
 
         {/* 4 Steps Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {preparationSteps.map((step) => (
+          {steps.map((step) => (
             <div
               key={step.stepNum}
               className="bg-white rounded-2xl p-6 border border-rose-soft/70 shadow-xs flex flex-col justify-between"

@@ -2,11 +2,11 @@
 
 import React, { useState } from "react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { proprietorsList, developerCredit } from "@/data/aboutData";
+import type { DeveloperAttribution, ProprietorProfile } from "@/data/aboutData";
 import { Code2, Linkedin, Instagram } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
-export const AboutPeople: React.FC = () => {
+export const AboutPeople = ({ proprietors, developerCredit, heading }: { proprietors: ProprietorProfile[]; developerCredit: DeveloperAttribution; heading: string }) => {
   const [proprietorImageErrors, setProprietorImageErrors] = useState<Record<string, boolean>>({});
   const [developerImageError, setDeveloperImageError] = useState(false);
 
@@ -20,14 +20,14 @@ export const AboutPeople: React.FC = () => {
               LEADERSHIP
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-4">
-              The People Behind Raaji Ladies Fashion
+              {heading}
             </h2>
           </div>
         </Reveal>
 
         {/* Part A: Two Proprietor Profile Cards (Side-by-Side on Desktop, Stacked on Mobile) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto mb-10 sm:mb-12">
-          {proprietorsList.map((person, index) => {
+          {proprietors.map((person, index) => {
             const hasError = proprietorImageErrors[person.name];
             const showImage = person.photoUrl && !hasError;
 

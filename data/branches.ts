@@ -1,42 +1,14 @@
-export interface BranchInfo {
+export interface PublicBranch {
   id: string;
   name: string;
-  tag: string;
-  badge: string;
-  address: string;
-  landmark: string;
-  hours: string;
   phone: string;
-  phoneDisplay: string;
-  accessNote: string;
-  directionsUrl: string;
+  whatsapp: string | null;
+  google_maps_url: string | null;
+  address: string | null;
 }
 
-export const branchesData: BranchInfo[] = [
-  {
-    id: "branch-1",
-    name: "Korattur Main Shop",
-    tag: "BRANCH 1 (MAIN SHOP)",
-    badge: "Open Today",
-    address: "Main Street, Korattur, Chennai - 600080",
-    landmark: "Walking distance from Korattur Railway Station & Bus Terminus",
-    hours: "Mon - Sat: 10:00 AM - 9:00 PM | Sun: 11:00 AM - 6:00 PM",
-    phone: "+919840000000",
-    phoneDisplay: "+91 9840X XXXXX",
-    accessNote: "Ample two-wheeler & dedicated car parking nearby",
-    directionsUrl: "https://maps.google.com/?q=Korattur+Chennai",
-  },
-  {
-    id: "branch-2",
-    name: "Anna Nagar West Extn. Branch",
-    tag: "BRANCH 2 (BRANCH SHOP)",
-    badge: "Open Today",
-    address: "Second Location / Anna Nagar Western Extension, Chennai",
-    landmark: "Accessible via Padi Flyover & Inner Ring Road junction",
-    hours: "Mon - Sat: 10:00 AM - 8:30 PM (Sun: By Appointment)",
-    phone: "+919841000000",
-    phoneDisplay: "+91 9841X XXXXX",
-    accessNote: "Frontage customer parking bay for stress-free visits",
-    directionsUrl: "https://maps.google.com/?q=Anna+Nagar+Western+Extension+Chennai",
-  },
+// Owner-confirmed contact information used when the database is unavailable.
+export const fallbackBranches: PublicBranch[] = [
+  { id: '99999999-9999-9999-9999-999999999991', name: 'Korattur (Bus Terminus)', phone: '+919840577561', whatsapp: '+919840577561', google_maps_url: 'https://share.google/j4mzEfa6xKWc6cEn8', address: null },
+  { id: '99999999-9999-9999-9999-999999999992', name: 'Korattur (Near BV KG Block)', phone: '+919677112878', whatsapp: '+919677112878', google_maps_url: 'https://share.google/hlb26qSrDnSRx4HLl', address: null },
 ];

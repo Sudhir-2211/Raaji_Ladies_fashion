@@ -178,7 +178,7 @@ export const processVisualSteps: ProcessVisualStep[] = [
 export const proprietorsList: ProprietorProfile[] = [
   {
     name: "R. Jayaprakash",
-    role: "Founder / Proprietor",
+    role: "Founder & Proprietor",
     initials: "RJ",
     photoUrl: "",
   },
@@ -192,14 +192,14 @@ export const proprietorsList: ProprietorProfile[] = [
 
 export const developerCredit: DeveloperAttribution = {
   eyebrow: "WEBSITE DEVELOPMENT",
-  name: "Sudhir Kumar J.",
+  name: "Sudhir Kumar J",
   role: "Full-Stack Web Developer & Data Analyst",
   description:
     "Designed and developed the Raaji Ladies Fashion website with a focus on modern design, performance, and user experience.",
   initials: "SK",
   photoUrl: "/images/team/sudhir-kumar.jpg",
-  linkedin: "#",
-  instagram: "#",
+  linkedin: "",
+  instagram: "",
 };
 
 export const valuesList: TailoringValueItem[] = [

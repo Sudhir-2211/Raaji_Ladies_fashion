@@ -11,7 +11,9 @@ export interface GalleryFilterBarProps {
   onSelectOccasion: (occ: string) => void;
   onResetFilters: () => void;
   isFiltered: boolean;
-  categoryCounts: Record<string, number>;
+  categories: { id: string; label: string; count: number }[];
+  fabrics: string[];
+  occasions: string[];
 }
 
 export const GalleryFilterBar: React.FC<GalleryFilterBarProps> = ({
@@ -23,45 +25,20 @@ export const GalleryFilterBar: React.FC<GalleryFilterBarProps> = ({
   onSelectOccasion,
   onResetFilters,
   isFiltered,
-  categoryCounts,
+  categories, fabrics, occasions,
 }) => {
-  const categories = [
-    { id: "all", label: "All Works", count: categoryCounts.all || 0 },
-    { id: "bridal", label: "Bridal Wear", count: categoryCounts.bridal || 0 },
-    { id: "aari-work", label: "Aari Work", count: categoryCounts["aari-work"] || 0 },
-    { id: "embroidery", label: "Embroidery", count: categoryCounts.embroidery || 0 },
-    { id: "scallop", label: "Scallop & Cutwork", count: categoryCounts.scallop || 0 },
-    { id: "designer-blouses", label: "Designer Tops", count: categoryCounts["designer-blouses"] || 0 },
-  ];
-
-  const fabrics = [
-    "All Fabrics",
-    "Silk",
-    "Cotton",
-    "Georgette",
-    "Chanderi",
-    "Organza",
-    "Velvet",
-  ];
-
-  const occasions = [
-    "All Occasions",
-    "Bridal",
-    "Festive",
-    "Daily",
-    "Contemporary",
-  ];
-
   return (
     <div className="py-6 border-b border-rose-soft/50 space-y-4 font-sans">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 scrollbar-none">
+        <div className="flex items-center gap-1.5 flex-wrap pb-2 lg:pb-0 scrollbar-none">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => onSelectCategory(cat.id)}
                 className={clsx(
                   "px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 border",
@@ -87,36 +64,40 @@ export const GalleryFilterBar: React.FC<GalleryFilterBarProps> = ({
         {/* Secondary Dropdowns: Fabric & Occasion */}
         <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
           {/* Fabric Select */}
-          <div className="relative">
+          {fabrics.length > 0 && <div className="relative">
             <select
+              aria-label="Fabric"
               value={selectedFabric}
               onChange={(e) => onSelectFabric(e.target.value)}
               className="appearance-none bg-white border border-rose-soft/80 rounded-lg text-xs font-medium text-charcoal pl-3 pr-8 py-2 hover:border-wine/40 focus:outline-none focus:ring-1 focus:ring-wine transition-colors cursor-pointer"
             >
+              <option value="all">Fabric: All</option>
               {fabrics.map((f) => (
-                <option key={f} value={f === "All Fabrics" ? "all" : f}>
-                  {f === "All Fabrics" ? "Fabric: All" : f}
+                <option key={f} value={f}>
+                  {f}
                 </option>
               ))}
             </select>
             <Filter className="w-3 h-3 text-charcoal-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
+          </div>}
 
           {/* Occasion Select */}
-          <div className="relative">
+          {occasions.length > 0 && <div className="relative">
             <select
+              aria-label="Occasion"
               value={selectedOccasion}
               onChange={(e) => onSelectOccasion(e.target.value)}
               className="appearance-none bg-white border border-rose-soft/80 rounded-lg text-xs font-medium text-charcoal pl-3 pr-8 py-2 hover:border-wine/40 focus:outline-none focus:ring-1 focus:ring-wine transition-colors cursor-pointer"
             >
+              <option value="all">Occasion: All</option>
               {occasions.map((o) => (
-                <option key={o} value={o === "All Occasions" ? "all" : o}>
-                  {o === "All Occasions" ? "Occasion: All" : o}
+                <option key={o} value={o}>
+                  {o}
                 </option>
               ))}
             </select>
             <Filter className="w-3 h-3 text-charcoal-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
+          </div>}
 
           {/* Reset Filters Action */}
           {isFiltered && (

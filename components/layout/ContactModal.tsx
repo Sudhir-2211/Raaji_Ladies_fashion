@@ -1,72 +1,64 @@
 "use client";
-import React, { useState } from 'react';
-import { Phone, MessageCircle, X, ChevronDown, MapPin } from 'lucide-react';
 
-export const ContactModal = ({ branches }: { branches: any[] }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState<any>(branches[0] || null);
+import { useState } from 'react';
+import { MapPin, MessageCircle, Phone, X } from 'lucide-react';
+import type { PublicBranch } from '@/data/branches';
+import { callLink, whatsappLink } from '@/lib/branch-links';
+import { Modal } from '@/components/ui/Modal';
 
-  if (!isOpen) {
-    return (
-      <button 
-        onClick={() => setIsOpen(true)}
-        className="px-4 py-2 text-sm font-semibold text-charcoal border border-charcoal/20 rounded-full hover:bg-charcoal hover:text-white transition-colors"
-      >
-        Contact Now
-      </button>
-    );
+export function ContactModal({ branches, isOpen, onClose }: {
+  branches: PublicBranch[];
+  isOpen?: boolean;
+  onClose?: () => void;
+}) {
+  const [internalOpen, setOpen] = useState(false);
+  const [branchId, setBranchId] = useState('');
+  const selected = branches.find((branch) => branch.id === branchId);
+  const whatsapp = selected?.whatsapp ? whatsappLink(selected.whatsapp) : undefined;
+
+  function close() {
+    setBranchId('');
+    if (onClose) onClose();
+    else setOpen(false);
   }
 
   return (
-    <div className="relative z-50">
-      <button 
-        onClick={() => setIsOpen(false)}
-        className="px-4 py-2 text-sm font-semibold text-white bg-charcoal rounded-full"
-      >
-        Close
-      </button>
-
-      <div className="absolute top-full right-0 mt-2 w-72 bg-white rounded-xl shadow-card border border-rose-soft/70 p-4">
-        <h3 className="font-serif font-bold text-lg text-charcoal mb-4">Choose Branch</h3>
-        
-        <div className="space-y-2 mb-4">
-          {branches.map(b => (
-            <button
-              key={b.id}
-              onClick={() => setSelectedBranch(b)}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors flex items-center gap-2 ${
-                selectedBranch?.id === b.id ? 'bg-rose/10 text-rose font-medium' : 'hover:bg-cream text-charcoal-muted'
-              }`}
-            >
-              <MapPin className="w-4 h-4" />
-              <span className="truncate">{b.name}</span>
-            </button>
-          ))}
-        </div>
-
-        {selectedBranch && (
-          <div className="space-y-2 pt-2 border-t border-rose-soft/50">
-            <a 
-              href={`tel:${selectedBranch.phone.replace(/[^0-9]/g, '')}`} 
-              className="flex items-center justify-center gap-2 w-full py-2.5 bg-cream hover:bg-gold/20 text-charcoal rounded-lg font-medium transition-colors"
-            >
-              <Phone className="w-4 h-4 text-gold-dark" /> Call {selectedBranch.phone}
-            </a>
-            {selectedBranch.whatsapp && (
-              <a 
-                href={`https://wa.me/91${selectedBranch.whatsapp.replace(/[^0-9]/g, '')}`}
-                target="_blank" rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 bg-green/10 hover:bg-green/20 text-green-dark rounded-lg font-medium transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" /> WhatsApp
-              </a>
-            )}
+    <>
+      {isOpen === undefined && (
+        <button type="button" onClick={() => setOpen(true)}
+          className="px-4 py-2 text-sm font-semibold text-charcoal border border-charcoal/20 rounded-full hover:bg-charcoal hover:text-white">
+          Contact Now
+        </button>
+      )}
+      <Modal open={isOpen ?? internalOpen} onClose={close} label="Contact Now"
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] overflow-auto rounded-2xl bg-white text-charcoal shadow-2xl">
+        <div className="space-y-4 p-5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-xl font-bold">Choose a branch</h2>
+            <button type="button" aria-label="Close contact" className="rounded-full p-2" onClick={close}><X className="size-5" /></button>
           </div>
-        )}
-      </div>
-      
-      {/* Invisible backdrop for closing when clicking outside */}
-      <div className="fixed inset-0 z-[-1]" onClick={() => setIsOpen(false)} />
-    </div>
+          {branches.length === 0 && <p>There are currently no branches available.</p>}
+          <div className="space-y-2">
+            {branches.map((branch) => (
+              <button type="button" key={branch.id} aria-pressed={branch.id === branchId}
+                onClick={() => setBranchId(branch.id)}
+                className="flex w-full items-center gap-2 rounded-lg border border-rose-soft px-3 py-2.5 text-left text-sm aria-pressed:bg-blush aria-pressed:text-wine">
+                <MapPin className="size-4 shrink-0" /> {branch.name}
+              </button>
+            ))}
+          </div>
+          {selected && (
+            <div className="space-y-2 border-t border-rose-soft pt-3">
+              <a href={callLink(selected.phone)} className="flex items-center justify-center gap-2 rounded-lg bg-cream p-3 text-sm font-medium">
+                <Phone className="size-4" /> Call {selected.phone}
+              </a>
+              {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-green/10 p-3 text-sm font-medium text-green-dark">
+                <MessageCircle className="size-4" /> WhatsApp
+              </a>}
+            </div>
+          )}
+        </div>
+      </Modal>
+    </>
   );
-};
+}

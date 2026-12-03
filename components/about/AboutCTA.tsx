@@ -1,9 +1,9 @@
-import React from "react";
+import { contentDefaults } from "@/data/editorial";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, Scissors } from "lucide-react";
 
-export const AboutCTA: React.FC = () => {
+export const AboutCTA = ({ about }: { about: typeof contentDefaults.about }) => {
   return (
     <SectionContainer
       bg="wine"
@@ -16,11 +16,11 @@ export const AboutCTA: React.FC = () => {
         </span>
 
         <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 leading-snug">
-          Ready to Create Your Custom Garment?
+          {about.ctaTitle}
         </h2>
 
         <p className="font-sans text-xs sm:text-sm text-cream-dark/90 leading-relaxed mb-6">
-          Explore our service specifications or browse sample patterns in our design gallery before visiting our Korattur shop.
+          {about.ctaDescription}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -30,7 +30,7 @@ export const AboutCTA: React.FC = () => {
             size="md"
             icon={<ArrowRight className="w-4 h-4" />}
           >
-            Explore Our Services →
+            {about.servicesButton}
           </Button>
 
           <Button
@@ -39,7 +39,7 @@ export const AboutCTA: React.FC = () => {
             size="md"
             className="border-white/30 text-white hover:bg-white/10"
           >
-            View Design Samples →
+            {about.galleryButton}
           </Button>
         </div>
       </div>

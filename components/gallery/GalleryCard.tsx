@@ -16,19 +16,17 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({
   return (
     <div className="group bg-white rounded-xl border border-rose-soft/60 shadow-card hover:shadow-card-hover hover:border-wine/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
       {/* Top Image Container */}
-      <div className="relative aspect-[4/3] w-full bg-cream-dark overflow-hidden flex items-center justify-center cursor-pointer" onClick={() => onOpenDetails(item)}>
+      <div className="relative aspect-[4/3] w-full bg-cream-dark overflow-hidden flex items-center justify-center">
         {/* Fabric Badge */}
         <div className="absolute top-3 left-3 z-10 flex gap-1.5 flex-wrap">
-          <Badge variant="wine" size="sm">
-            {item.fabricBadge}
-          </Badge>
+          {item.fabricBadge && <Badge variant="wine" size="sm">{item.fabricBadge}</Badge>}
         </div>
 
         {item.imageUrl ? (
           <div className="relative w-full h-full overflow-hidden">
             <Image
               src={item.imageUrl}
-              alt={item.title}
+              alt={item.imagePlaceholderAlt}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"

@@ -40,8 +40,8 @@ export const whyChooseCards: WhyChooseItem[] = [
     iconName: "Scissors",
     title: "Bring Your Own Fabric",
     description:
-      "Complete freedom to supply your sarees, silk bits, or unstitched suit sets with honest advice on lining compatibility and drape.",
-    tag: "ALL FABRICS WELCOMED",
+      "Bring your fabric or unstitched garment material to discuss the design.",
+    tag: "CUSTOMER-SUPPLIED FABRIC",
   },
   {
     id: "craftsmanship",
@@ -56,8 +56,8 @@ export const whyChooseCards: WhyChooseItem[] = [
     iconName: "Tag",
     title: "Transparent, Honest Pricing",
     description:
-      "Fair, itemized stitching rates based on chosen neck cuts, sleeve styles, padding, and lining fabric.",
-    tag: "ITEMIZED ESTIMATES",
+      "We confirm stitching charges at consultation after discussing the design and fabric.",
+    tag: "PRICING AT CONSULTATION",
   },
 ];
 
@@ -75,7 +75,7 @@ export const dressMakingStages: JourneyStage[] = [
     stageName: "Stage 2",
     title: "Precision Measurement & Design",
     description:
-      "Comprehensive anatomical measurements or exact replication of your favorite reference blouse.",
+      "We take individual measurements and discuss any garment you bring as a reference.",
     iconName: "FileText",
   },
   {
@@ -91,7 +91,7 @@ export const dressMakingStages: JourneyStage[] = [
     stageName: "Stage 4",
     title: "Artisanal Stitching",
     description:
-      "Double interlocked seam reinforcement, neck piping, hand-hemmed finish, and sturdy hook closures.",
+      "We stitch your fabric according to the design discussed at consultation.",
     iconName: "Scissors",
   },
   {
@@ -111,7 +111,7 @@ export const tailoringCategories: CategoryItem[] = [
     title: "Bridal Wear & Lehengas",
     label: "BRIDAL COUTURE",
     description:
-      "Grand bridal blouses, heavy zardozi, reception lehengas, and bespoke bridal wedding ensembles.",
+      "Explore bridal blouse and lehenga design references.",
     linkText: "View Bridal Gallery",
     href: "/gallery?category=bridal",
     imageUrl: "/images/Bridal/IMG-20260925-WA0141.jpg",
@@ -123,7 +123,7 @@ export const tailoringCategories: CategoryItem[] = [
     title: "Aari Work Blouses",
     label: "HAND EMBROIDERY",
     description:
-      "Intricate hand-crafted Aari embroidery, stone embellishments, zardozi motifs, and designer necklines.",
+      "Explore Aari work and blouse design references.",
     linkText: "View Aari Work Gallery",
     href: "/gallery?category=aari-work",
     imageUrl: "/images/aari work/IMG-20260925-WA0058.jpg",
@@ -135,7 +135,7 @@ export const tailoringCategories: CategoryItem[] = [
     title: "Custom Embroidery Designs",
     label: "MACHINE & HAND EMBROIDERY",
     description:
-      "Precision computer and machine embroidery, delicate threadwork patterns, floral motifs, and sleeve borders.",
+      "Browse embroidery motifs and placement ideas.",
     linkText: "View Embroidery Gallery",
     href: "/gallery?category=embroidery",
     imageUrl: "/images/emdroiadry designs/92ab050b0fc672ae1a191eedc4999ab8.jpg",
@@ -150,7 +150,7 @@ export const tailoringCategories: CategoryItem[] = [
       "Contemporary top blouses, princess cut, collar necklines, potli button details, and modern ethnic party tops.",
     linkText: "View Designer Tops Gallery",
     href: "/gallery?category=designer-blouses",
-    imageUrl: "/images/categories/designer-blouse.jpg",
+    imageUrl: "/images/top blouse/IMG-20211008-WA0030.jpg",
     imagePlaceholderAlt: "Close-up of a beautifully tailored designer blouse with elegant fabric details",
   },
 ];

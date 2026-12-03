@@ -8,16 +8,16 @@ export const StudioInspectionBar: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/20 text-gold text-[10px] font-bold tracking-widest uppercase border border-gold/40">
             <Award className="w-3 h-3" />
-            BESPOKE QUALITY STANDARD
+            DESIGN REFERENCES
           </span>
           <span className="hidden md:inline text-cream-dark/90 text-[11px]">
-            Inspected for millimeter seam balance & neckline symmetry
+            Bring a sample reference to your consultation
           </span>
         </div>
 
         <div className="flex items-center gap-1.5 text-[11px] text-cream-dark/80 text-center sm:text-right">
           <Info className="w-3.5 h-3.5 text-gold shrink-0" />
-          <span>Click &ldquo;View Stitching Details&rdquo; on any card to review structural pattern specifications.</span>
+          <span>Open any design to see its reference code and details.</span>
         </div>
       </div>
     </div>

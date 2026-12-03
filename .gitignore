@@ -1,5 +1,26 @@
 node_modules/
 .next/
+out/
 .env
 .env.*
 !.env.example
+
+# Temporary and local-only files
+scratch/
+supabase/.temp/
+*.tsbuildinfo
+test-*.js
+*.local-test.*
+
+# Local Markdown documentation (kept on the developer machine only)
+/AGENTS.md
+/PROJECT.md
+/REQUIREMENTS.md
+/DESIGN.md
+/SECURITY.md
+/SEO.md
+/TESTING.md
+/README.md
+.vercel/
+playwright-report/
+test-results/

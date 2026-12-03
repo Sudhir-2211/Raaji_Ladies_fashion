@@ -4,15 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import Link from "next/link";
 import { Scissors, Sparkles, CheckCircle2 } from "lucide-react";
 
-export const PricingHero: React.FC = () => {
-  const jumpLinks = [
-    { label: "Bridal Wear", href: "#bridal" },
-    { label: "Aari Work", href: "#aari-work" },
-    { label: "Embroidery", href: "#embroidery" },
-    { label: "Scallop & Cutwork", href: "#scallop" },
-    { label: "Designer Tops", href: "#designer-blouses" },
-  ];
-
+export const PricingHero = ({ title, introduction, jumpLinks }: { title: string; introduction: string; jumpLinks: { label: string; href: string }[] }) => {
   return (
     <SectionContainer bg="cream" padding="md" className="border-b border-rose-soft/40">
       <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -21,11 +13,11 @@ export const PricingHero: React.FC = () => {
         </Badge>
 
         <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-medium leading-tight text-charcoal mb-4">
-          Tailoring Price & Craftsmanship Guide
+          {title}
         </h1>
 
         <p className="font-sans text-sm sm:text-base md:text-lg text-charcoal-light max-w-2xl leading-relaxed mb-8">
-          Customers bring their own fabrics—such as silks, cottons, georgettes, and festive dress materials—to our Korattur shop. Final stitching charges depend on each garment&apos;s cut, pattern complexity, inner lining choices, and construction requirements.
+          {introduction}
         </p>
 
         {/* Quick Category Jump Bar */}

@@ -1,63 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { AnnouncementBar } from "./AnnouncementBar";
-import { Navigation } from "./Navigation";
-import { MobileDrawer } from "./MobileDrawer";
-import { siteConfig } from "@/data/siteConfig";
-import { Menu } from "lucide-react";
-import { ContactModal } from "./ContactModal";
-import { EnquireModal } from "./EnquireModal";
+import { useState } from 'react';
+import Link from 'next/link';
+import { Menu } from 'lucide-react';
+import type { PublicBranch } from '@/data/branches';
+import { AnnouncementBar } from './AnnouncementBar';
+import { Navigation } from './Navigation';
+import { MobileDrawer } from './MobileDrawer';
+import { ContactModal } from './ContactModal';
+import { EnquireModal } from './EnquireModal';
 
-export const Header: React.FC<{ branches?: any[] }> = ({ branches = [] }) => {
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+export function Header({ branches, announcement }: { branches: PublicBranch[]; announcement: string }) {
+  const [overlay, setOverlay] = useState<'menu' | 'contact' | 'enquiry' | null>(null);
+  const close = () => setOverlay(null);
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-rose-soft/50 shadow-sm transition-all">
-        <AnnouncementBar />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <Link href="/" className="flex items-center group">
-              <Image 
-                src="/images/logo/logo.png"
-                alt="Raaji Ladies Fashion"
-                width={200}
-                height={60}
-                className="h-12 sm:h-14 w-auto object-contain"
-                priority
-              />
+      <header className="sticky top-0 z-40 w-full border-b border-rose-soft/50 bg-white/95 shadow-sm backdrop-blur-md">
+        <AnnouncementBar text={announcement} />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-20 items-center justify-between gap-3">
+            <Link href="/" className="flex shrink-0 items-center gap-2 font-serif font-bold text-wine">
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-wine/30 text-xl">R</span>
+              <span>Raaji Ladies Fashion</span>
             </Link>
-
-            {/* Desktop Navigation Links */}
             <Navigation />
-
-            {/* Right Action Items */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden shrink-0 items-center gap-3 xl:flex">
               <ContactModal branches={branches} />
               <EnquireModal branches={branches} />
             </div>
-
-            {/* Mobile Menu Toggle Button */}
-            <div className="flex items-center lg:hidden gap-2">
-              <button
-                onClick={() => setIsMobileOpen(true)}
-                className="p-2 text-charcoal hover:text-wine rounded-md hover:bg-blush/60 transition-colors"
-                aria-label="Open navigation menu"
-              >
-                <Menu className="w-6 h-6" />
-              </button>
-            </div>
+            <button type="button" onClick={() => setOverlay('menu')} aria-label="Open navigation menu"
+              aria-expanded={overlay === 'menu'} className="rounded-md p-2 text-charcoal hover:bg-blush xl:hidden">
+              <Menu className="size-6" />
+            </button>
           </div>
         </div>
       </header>
-
-      {/* Mobile Menu Drawer (outside header to escape stacking context) */}
-      <MobileDrawer isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} branches={branches} />
+      <MobileDrawer isOpen={overlay === 'menu'} onClose={close}
+        onContact={() => setOverlay('contact')} onEnquire={() => setOverlay('enquiry')} />
+      <ContactModal branches={branches} isOpen={overlay === 'contact'} onClose={close} />
+      <EnquireModal branches={branches} isOpen={overlay === 'enquiry'} onClose={close} />
     </>
   );
-};
+}

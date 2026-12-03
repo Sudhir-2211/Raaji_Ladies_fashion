@@ -30,7 +30,7 @@ export const GalleryInquiryCTA: React.FC = () => {
           </Button>
           <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/10 text-white border border-white/20 text-xs font-medium">
             <Scissors className="w-3.5 h-3.5 text-gold" />
-            <span>Korattur Main Shop • Fabric & Design Consultation</span>
+            <span>Korattur Branches • Fabric & Design Consultation</span>
           </div>
         </div>
       </div>

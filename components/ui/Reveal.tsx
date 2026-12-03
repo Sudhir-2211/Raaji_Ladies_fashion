@@ -46,11 +46,11 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: Math.min(delay, 300) + "ms" }}
       className={twMerge(
         clsx(
-          "transition-all duration-1000 ease-out",
-          !isVisible && "opacity-0",
+          "transition duration-500 ease-out",
+          !isVisible && "opacity-90",
           !isVisible && getTransform(),
           isVisible && "opacity-100 translate-y-0 translate-x-0",
           "motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:translate-x-0",

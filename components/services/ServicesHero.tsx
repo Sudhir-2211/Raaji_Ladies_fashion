@@ -4,15 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Scissors, Sparkles, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
-export const ServicesHero: React.FC = () => {
-  const jumpLinks = [
-    { label: "Bridal Wear", href: "#bridal" },
-    { label: "Aari Work", href: "#aari-work" },
-    { label: "Embroidery", href: "#embroidery" },
-    { label: "Scallop & Cutwork", href: "#scallop" },
-    { label: "Designer Tops", href: "#designer-blouses" },
-  ];
-
+export const ServicesHero = ({ title, introduction, jumpLinks }: { title: string; introduction: string; jumpLinks: { label: string; href: string }[] }) => {
   return (
     <SectionContainer bg="cream" padding="md" className="border-b border-rose-soft/40">
       <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -21,11 +13,11 @@ export const ServicesHero: React.FC = () => {
         </Badge>
 
         <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-medium leading-tight text-charcoal mb-4">
-          Precision Ladies Tailoring for Every Fabric & Occasion
+          {title}
         </h1>
 
         <p className="font-sans text-sm sm:text-base md:text-lg text-charcoal-light max-w-2xl leading-relaxed mb-8">
-          Bring your own cherished silks, cottons, georgettes, and festive dress materials to our Korattur shop. We craft custom blouses, salwar suits, lehengas, and everyday wear with precision cut and artisanal finish.
+          {introduction}
         </p>
 
         {/* Quick Category Jump Pills */}

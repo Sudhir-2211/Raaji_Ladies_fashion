@@ -3,10 +3,11 @@ import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/data/siteConfig";
+import Image from "next/image";
+import { contentDefaults } from "@/data/editorial";
 import { ArrowRight, Scissors, CheckCircle2, Ruler, Sparkles } from "lucide-react";
 
-export const HeroSection: React.FC = () => {
+export const HeroSection = ({ home, business }: { home: typeof contentDefaults.home; business: typeof contentDefaults.site_config }) => {
   return (
     <SectionContainer bg="cream" padding="lg" className="border-b border-rose-soft/40 relative overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -15,25 +16,25 @@ export const HeroSection: React.FC = () => {
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           <Reveal delay={0}>
             <Badge variant="gold" className="mb-4">
-              KORATTUR'S PREMIER BESPOKE LADIES TAILORING SHOP
+              {home.heroEyebrow}
             </Badge>
           </Reveal>
 
           <Reveal delay={100}>
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium leading-[1.12] text-charcoal mb-4">
-              {siteConfig.tagline}
+              {business.tagline}
             </h1>
           </Reveal>
 
           <Reveal delay={200}>
             <p className="font-serif text-base sm:text-xl text-rose font-medium mb-4 italic tracking-wide">
-              {siteConfig.subtitle}
+              {business.subtitle}
             </p>
           </Reveal>
 
           <Reveal delay={300}>
             <p className="font-sans text-sm sm:text-base text-charcoal-light leading-relaxed mb-8 max-w-xl">
-              Bring your own fabrics. We transform your materials into impeccably tailored blouses, salwar suits, festive lehengas, and everyday wear with unmatched precision and artisanal finish.
+              {home.heroIntroduction}
             </p>
           </Reveal>
 
@@ -45,10 +46,10 @@ export const HeroSection: React.FC = () => {
                 size="lg"
                 icon={<ArrowRight className="w-4 h-4" />}
               >
-                EXPLORE OUR SERVICES
+                {home.servicesButton}
               </Button>
               <Button href="/gallery" variant="secondary" size="lg">
-                VIEW OUR DESIGNS
+                {home.galleryButton}
               </Button>
             </div>
           </Reveal>
@@ -58,16 +59,17 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-wrap items-center gap-6 mt-10 pt-6 border-t border-rose-soft/60 text-xs font-medium text-charcoal-muted w-full">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-wine shrink-0" />
-                <span>Bring Your Own Fabric</span>
+                <span>{home.fabricLabel}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Ruler className="w-4 h-4 text-wine shrink-0" />
-                <span>Anatomical Measurements</span>
+                <span>{home.measurementLabel}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-wine shrink-0" />
-                <span>Paper Pattern Drafting</span>
+                <span>{home.patternLabel}</span>
               </div>
+              <span>Established {business.since} · {business.customerCount} happy customers</span>
             </div>
           </Reveal>
         </div>
@@ -80,16 +82,11 @@ export const HeroSection: React.FC = () => {
               <div className="relative rounded-xl overflow-hidden flex flex-col bg-cream border border-rose-soft/30">
                 {/* Top Image Section */}
                 <div className="relative w-full h-56 sm:h-64 bg-charcoal/5 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="/images/hero/hero-tailor-stitching.jpg" 
-                    alt="Bespoke tailoring in progress with tailor stitching custom silk blouse on sewing machine in Korattur workshop" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-                  />
+                  <Image src={home.heroImage} alt={home.heroImageAlt} fill priority sizes="(max-width: 1023px) 90vw, 420px" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                   <div className="absolute top-4 left-4 z-10">
                     <span className="bg-charcoal/90 text-gold text-[10px] font-sans font-bold tracking-widest uppercase px-3 py-1.5 rounded-full border border-gold/30 shadow-sm backdrop-blur-md">
-                      MASTER PATTERN MAKER
+                      {home.imageLabel}
                     </span>
                   </div>
                 </div>
@@ -101,18 +98,18 @@ export const HeroSection: React.FC = () => {
                   </div>
 
                   <h3 className="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-2">
-                    Raaji Tailoring Shop
+                    {home.cardTitle}
                   </h3>
                   <p className="text-xs sm:text-sm text-charcoal-light font-sans max-w-xs leading-relaxed mb-6">
-                    Dedicated exclusively to women&apos;s tailoring in Korattur. Master cutting, paper sloper drafting, and stitching precision.
+                    {home.cardDescription}
                   </p>
 
                   <div className="pt-5 border-t border-rose-soft/60 w-full text-center">
                     <span className="text-[11px] font-sans font-semibold text-wine tracking-wider uppercase block">
-                      KORATTUR MAIN SHOP
+                      KORATTUR, CHENNAI
                     </span>
                     <span className="text-[10px] text-charcoal-muted block mt-1.5">
-                      Bespoke cuts, lining canvas, 2-inch side seam allowance
+                      {home.cardCaption}
                     </span>
                   </div>
                 </div>

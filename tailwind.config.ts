@@ -61,8 +61,8 @@ const config: Config = {
         },
       },
       boxShadow: {
-        atelier: "0 4px 20px -2px rgba(43, 37, 39, 0.06)",
-        "atelier-hover": "0 12px 28px -4px rgba(139, 35, 70, 0.12)",
+        studio: "0 4px 20px -2px rgba(43, 37, 39, 0.06)",
+        "studio-hover": "0 12px 28px -4px rgba(139, 35, 70, 0.12)",
       },
     },
   },

@@ -36,7 +36,6 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
                 fill
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-charcoal/10 to-transparent z-0 opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
             </div>
@@ -68,7 +67,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-[10px] font-sans font-bold tracking-[0.2em] text-wine uppercase">
-                TAILORING SPECIFICATION
+                TAILORING SERVICE
               </span>
             </div>
 
@@ -108,7 +107,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
           {/* Action CTA */}
           <div className="pt-3 border-t border-rose-soft/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <span className="text-[10px] text-charcoal-muted font-sans italic">
-              Custom paper-pattern drafted for your fabric
+              {category.priceText ? 'Estimate: ' + category.priceText : 'Pricing confirmed at consultation'}
             </span>
 
             <Link

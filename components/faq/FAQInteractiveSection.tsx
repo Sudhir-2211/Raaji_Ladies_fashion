@@ -2,19 +2,17 @@
 
 import React, { useState, useMemo } from "react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { FAQCategory, faqCategories, faqItems } from "@/data/faqData";
+import { FAQCategory, type FAQItem, faqCategories, faqItems } from "@/data/faqData";
 import { FAQSearch } from "@/components/faq/FAQSearch";
 import { FAQCategoryFilters } from "@/components/faq/FAQCategoryFilters";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
 import { SearchX, RotateCcw } from "lucide-react";
 
-export const FAQInteractiveSection = ({ dbFaqs }: { dbFaqs?: any[] }) => {
-  const itemsToUse = (dbFaqs && dbFaqs.length > 0 ? dbFaqs.map((f: any) => ({
-    id: f.id,
-    question: f.question,
-    answer: f.answer,
-    category: (f.category || "fabric") as FAQCategory
-  })) : faqItems) as any[];
+export const FAQInteractiveSection = ({ dbFaqs }: { dbFaqs?: { id: string; question: string; answer: string; category: string | null }[] }) => {
+  const itemsToUse = useMemo<FAQItem[]>(() => dbFaqs?.map((faq) => ({
+    ...faq,
+    category: (faqCategories.some((category) => category.id === faq.category) ? faq.category : "fabric") as FAQCategory,
+  })) ?? faqItems, [dbFaqs]);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<"all" | FAQCategory>("all");
   const [openId, setOpenId] = useState<string | null>(itemsToUse[0]?.id ?? null);
@@ -30,7 +28,7 @@ export const FAQInteractiveSection = ({ dbFaqs }: { dbFaqs?: any[] }) => {
       }
     });
 
-    itemsToUse.forEach((item: any) => {
+    itemsToUse.forEach((item) => {
       const matchesQuery =
         !q ||
         item.question.toLowerCase().includes(q) ||
@@ -43,12 +41,12 @@ export const FAQInteractiveSection = ({ dbFaqs }: { dbFaqs?: any[] }) => {
     });
 
     return counts;
-  }, [query]);
+  }, [query, itemsToUse]);
 
   // Filtered FAQ items based on category and query
   const filteredFaqs = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return itemsToUse.filter((item: any) => {
+    return itemsToUse.filter((item) => {
       const matchesCategory = activeCategory === "all" || item.category === activeCategory;
       const matchesQuery =
         !q ||
@@ -56,7 +54,7 @@ export const FAQInteractiveSection = ({ dbFaqs }: { dbFaqs?: any[] }) => {
         item.answer.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
-  }, [query, activeCategory]);
+  }, [query, activeCategory, itemsToUse]);
 
   const handleToggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));

@@ -21,7 +21,7 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll()
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value))
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
           supabaseResponse = NextResponse.next({
             request,
           })
@@ -41,10 +41,13 @@ export async function updateSession(request: NextRequest) {
   // Protect /admin routes
   if (request.nextUrl.pathname.startsWith('/admin')) {
     // Exclude /admin/login from the check so users can log in
-    if (!user && !request.nextUrl.pathname.startsWith('/admin/login')) {
+    if (!user && request.nextUrl.pathname !== '/admin/login') {
       const url = request.nextUrl.clone()
       url.pathname = '/admin/login'
-      return NextResponse.redirect(url)
+      url.search = ''
+      const response = NextResponse.redirect(url)
+      supabaseResponse.cookies.getAll().forEach((cookie) => response.cookies.set(cookie))
+      return response
     }
   }
 

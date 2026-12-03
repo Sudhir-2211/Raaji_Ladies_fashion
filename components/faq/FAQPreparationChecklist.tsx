@@ -1,36 +1,9 @@
-import React from "react";
+import { contentDefaults } from "@/data/editorial";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-export const FAQPreparationChecklist: React.FC = () => {
-  const checklistItems = [
-    {
-      title: "Bring your unstitched fabric",
-      description:
-        "Ensure your fabric length and width are sufficient for your chosen design. You can review general guidelines beforehand.",
-    },
-    {
-      title: "Bring a reference garment",
-      description:
-        "Bringing an existing garment can help communicate the design, neckline cut, or fit you would like to reference.",
-    },
-    {
-      title: "Bring or discuss lining material",
-      description:
-        "Bring lining material if required for your fabric, or discuss lining requirements directly in-store.",
-    },
-    {
-      title: "Bring design & detailing materials",
-      description:
-        "Bring borders, laces, contrast patches, or other design materials if they are part of your intended garment styling.",
-    },
-    {
-      title: "Bring reference photos or sample codes",
-      description:
-        "Save photos or note Gallery sample references (such as SAMPLE REF: B-101) to share during your consultation.",
-    },
-  ];
+export const FAQPreparationChecklist = ({ checklistItems }: { checklistItems: typeof contentDefaults.editorial.faqPreparation }) => {
 
   return (
     <SectionContainer bg="blush" padding="md" className="border-b border-rose-soft/40">
@@ -76,17 +49,17 @@ export const FAQPreparationChecklist: React.FC = () => {
                 FABRIC GUIDANCE
               </span>
               <h3 className="font-serif text-sm font-bold text-charcoal mb-2">
-                Need Meterage Estimates?
+                Have a fabric question?
               </h3>
               <p className="font-sans text-xs text-charcoal-light leading-relaxed mb-4">
-                Review approximate fabric lengths needed for blouses, kurtis, suits, and festive wear.
+                See what to bring when discussing your chosen garment.
               </p>
             </div>
             <Link
               href="/services#meterage-guide"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-wine hover:text-wine-dark transition-colors"
             >
-              <span>Check Fabric Meterage Guidelines →</span>
+              <span>Read the fabric guidance →</span>
             </Link>
           </div>
         </div>

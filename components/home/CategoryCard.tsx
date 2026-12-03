@@ -43,11 +43,10 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
           <div className="relative w-full h-full overflow-hidden">
             <Image
               src={category.imageUrl}
-              alt={category.title}
+              alt={category.imagePlaceholderAlt}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-              priority={category.id === "bridal"}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-charcoal/10 to-transparent z-0 opacity-40 group-hover:opacity-20 transition-opacity duration-300" />
           </div>
@@ -65,6 +64,9 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
           </>
         )}
       </div>
+      <button type="button" onClick={onHover} aria-pressed={isExpanded}
+        aria-label={'Select ' + category.title}
+        className="absolute inset-x-0 top-0 z-10 aspect-[4/3] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-wine" />
 
       {/* Card Content Area (Flex stretch for uniform box height) */}
       <div className="p-6 flex flex-col flex-1 justify-between">

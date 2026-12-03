@@ -10,13 +10,14 @@ export const Navigation: React.FC = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden lg:flex items-center gap-1 font-sans text-sm font-medium">
+    <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-1 font-sans text-sm font-medium">
       {navItems.map((item) => {
         const isActive = pathname === item.href;
         return (
           <Link
             key={item.href}
             href={item.href}
+            aria-current={isActive ? 'page' : undefined}
             className={clsx(
               "px-3.5 py-1.5 rounded-md transition-all duration-300 relative overflow-hidden group",
               isActive

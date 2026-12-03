@@ -21,7 +21,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({ item }) => {
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-rose-soft text-[11px] font-medium text-wine">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            {item.pricingStatus}
+            {/\d/.test(item.pricingStatus) ? 'Approx. ' + item.pricingStatus : item.pricingStatus}
           </span>
         </div>
 
@@ -39,7 +39,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({ item }) => {
         </p>
 
         {/* Design Considerations */}
-        <div className="mb-6 pt-4 border-t border-rose-soft/40">
+        {item.designConsiderations.length > 0 && <div className="mb-6 pt-4 border-t border-rose-soft/40">
           <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-charcoal mb-3 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-wine transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" />
             <span>Design & Construction Details</span>
@@ -52,16 +52,16 @@ export const PricingCard: React.FC<PricingCardProps> = ({ item }) => {
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
 
         {/* Fabric Suitability */}
-        <div className="mb-6 p-3.5 bg-cream/70 rounded-xl border border-rose-soft/50 flex items-start gap-2.5 transition-colors duration-300 group-hover:border-rose-soft/80">
+        {item.fabricSuitability && <div className="mb-6 p-3.5 bg-cream/70 rounded-xl border border-rose-soft/50 flex items-start gap-2.5 transition-colors duration-300 group-hover:border-rose-soft/80">
           <Layers className="w-4 h-4 text-wine shrink-0 mt-0.5" />
           <div className="text-xs text-charcoal-light leading-relaxed">
-            <strong className="text-charcoal font-semibold block mb-0.5">Fabric Suitability:</strong>
+            <strong className="text-charcoal font-semibold block mb-0.5">Fabric guidance</strong>
             {item.fabricSuitability}
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Footer Consultation Note & Gallery CTA */}
