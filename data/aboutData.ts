@@ -180,13 +180,13 @@ export const proprietorsList: ProprietorProfile[] = [
     name: "R. Jayaprakash",
     role: "Founder & Proprietor",
     initials: "RJ",
-    photoUrl: "",
+    photoUrl: "/images/team/jayaprakash.webp",
   },
   {
     name: "J. Muthulakshmi",
     role: "Proprietor",
     initials: "JM",
-    photoUrl: "",
+    photoUrl: "/images/team/muthulakshmi.webp",
   },
 ];
 

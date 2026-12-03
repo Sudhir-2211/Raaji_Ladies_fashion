@@ -2,32 +2,23 @@ import 'server-only';
 import { cache } from 'react';
 import { publicDatabase } from '@/utils/supabase/public-content';
 import { serviceCategories, type ServiceCategory } from '@/data/servicesData';
-import { pricingCategories, type PricingCategoryItem } from '@/data/pricingData';
 
 export const getPrices = cache(async () => {
   const result = await publicDatabase()?.from('prices')
-    .select('id,name,description,price_text,specifications,recommendations,service_id,categories(slug)')
+    .select('id,name,price_text,service_id')
     .eq('is_active', true).order('display_order').order('id');
   return result?.data ?? null;
 });
 
-export const getPricingCards = cache(async (): Promise<PricingCategoryItem[]> => {
+export const getPriceGuide = cache(async () => {
   const prices = await getPrices();
-  if (!prices) return pricingCategories;
-  return prices.map((price, index) => {
-    const category = Array.isArray(price.categories) ? price.categories[0] : price.categories;
-    const aliases: Record<string, string> = { blouses: 'designer-blouses', 'lehengas-festive': 'bridal' };
-    const slug = category?.slug;
-    const gallerySlug = slug ? aliases[slug] ?? slug : '';
-    return {
-      id: price.id, categoryNum: 'CATEGORY ' + String(index + 1).padStart(2, '0'),
-      title: price.name, description: price.description ?? '', subtitle: '',
-      designConsiderations: price.specifications ?? [], fabricSuitability: (price.recommendations ?? []).join(' '),
-      pricingStatus: price.price_text,
-      galleryDeepLink: gallerySlug ? '/gallery?category=' + encodeURIComponent(gallerySlug) : '/gallery',
-      galleryButtonText: 'Browse Gallery',
-    };
-  });
+  if (prices !== null) {
+    return prices.map(({ id, name, price_text }) => ({ id, title: name, amount: price_text }));
+  }
+  return [
+    ...serviceCategories.map(({ id, title, priceText }) => ({ id, title, amount: priceText ?? 'Ask for an estimate' })),
+    { id: 'shirt-example', title: 'Shirt stitching (example)', amount: '₹350–₹8,000' },
+  ];
 });
 
 export const getServices = cache(async (): Promise<ServiceCategory[]> => {
@@ -41,7 +32,8 @@ export const getServices = cache(async (): Promise<ServiceCategory[]> => {
       id: service.slug && !result.data.some((other) => other.id !== service.id && other.slug === service.slug) ? service.slug : service.id,
       categoryNum: 'CATEGORY ' + String(index + 1).padStart(2, '0'),
       title: service.name, subtitle: service.subtitle ?? '', description: service.description ?? '',
-      keyAspects: service.key_aspects ?? [], imageUrl: service.image_url ?? undefined,
+      keyAspects: service.key_aspects ?? [],
+      imageUrl: service.image_url || serviceCategories.find(({ id, title }) => id === service.slug || title === service.name)?.imageUrl,
       galleryLink: /^\/gallery(?:\?category=[a-z0-9-]+)?$/.test(service.gallery_link ?? '') ? service.gallery_link : '/gallery',
       galleryLinkText: 'View Designs',
       priceText: prices?.find((price) => price.service_id === service.id)?.price_text,

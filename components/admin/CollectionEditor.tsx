@@ -40,7 +40,7 @@ function EditorField({ field, record, options }: {
       </label>
       {field.kind === 'image' && (
         <label className="mt-2 block space-y-1 text-sm">
-          <span>Upload JPEG, PNG or WebP (up to 4 MB)</span>
+          <span>{field.label.startsWith('Service thumbnail') ? 'Replace service thumbnail' : 'Upload image'} (JPEG, PNG or WebP, up to 4 MB)</span>
           <input name="upload" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full border border-rose-soft p-2" />
         </label>
       )}

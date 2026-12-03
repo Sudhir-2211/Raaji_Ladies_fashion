@@ -2,7 +2,7 @@ import { ServicesHero } from '@/components/services/ServicesHero';
 import { FabricMeterageGuide } from '@/components/services/FabricMeterageGuide';
 import { ServicesCatalogue } from '@/components/services/ServicesCatalogue';
 import { ServiceJourneyStrip } from '@/components/services/ServiceJourneyStrip';
-import { ServiceInquiryCallout } from '@/components/services/ServiceInquiryCallout';
+import { EstimateCallout } from '@/components/layout/EstimateCallout';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { contentDefaults, mergeContent } from '@/data/editorial';
 import { getContent } from '@/utils/supabase/public-content';
@@ -22,7 +22,7 @@ export default async function ServicesPage() {
       <FabricMeterageGuide guidance={editorial.fabricGuidance} />
       <ServicesCatalogue services={services} />
       <ServiceJourneyStrip stages={mergeContent(contentDefaults.home, content.get('home')).dressMakingStages} />
-      <ServiceInquiryCallout />
+      <EstimateCallout />
     </>
   );
 }

@@ -16,6 +16,10 @@ export const metadata = pageMetadata('/about');
 export default async function AboutPage() {
   const [content, branches] = await Promise.all([getContent(), getPublicBranches()]);
   const about = mergeContent(contentDefaults.about, content.get('about'));
+  const proprietors = about.proprietors.map((person) => ({
+    ...person,
+    photoUrl: person.photoUrl || contentDefaults.about.proprietors.find(({ initials }) => initials === person.initials)?.photoUrl,
+  }));
   const business = mergeContent(contentDefaults.site_config, content.get('site_config'));
   const origin = siteOrigin();
   const highlights = [
@@ -48,7 +52,7 @@ export default async function AboutPage() {
       <AboutHighlights highlights={highlights} />
       <AboutStory about={about} year={business.since} />
       <AboutVisit branches={branches} />
-      <AboutPeople proprietors={about.proprietors} developerCredit={about.developer} heading={about.teamHeading} />
+      <AboutPeople proprietors={proprietors} developerCredit={about.developer} heading={about.teamHeading} />
       <AboutCTA about={about} />
     </>
   );

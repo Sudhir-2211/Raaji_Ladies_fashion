@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export const AboutStory = ({ about, year }: { about: typeof contentDefaults.about; year: string }) => {
   return (
-    <SectionContainer id="our-story" bg="cream" padding="md" className="scroll-mt-28 border-b border-rose-soft/40">
+    <SectionContainer id="our-story" bg="cream" padding="md" className="scroll-mt-32 border-b border-rose-soft/40">
       <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-12 lg:gap-20">
         <Reveal delay={0}>
           <div className="max-w-lg">

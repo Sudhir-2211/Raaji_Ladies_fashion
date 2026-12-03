@@ -116,13 +116,13 @@ test('FAQ search, topic selection and reset controls respond to clicks', async (
   }
 });
 
-test('the Raaji emblem loads in shared branding and the logo links return home', async ({ page }) => {
+test('the Raaji wordmark loads in the header and the logo links return home', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/about');
   const brandLink = (region: 'banner' | 'contentinfo') =>
     page.getByRole(region).getByRole('link', { name: 'Raaji Ladies Fashion', exact: true });
   const mark = brandLink('banner').locator('img');
-  await expect(mark).toHaveAttribute('src', /raaji-emblem\.webp/);
+  await expect(mark).toHaveAttribute('src', /raaji-wordmark\.webp/);
   await expect.poll(() => mark.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   const menu = page.getByRole('button', { name: 'Open navigation menu' });
   await menu.click();
@@ -142,8 +142,25 @@ test('the Raaji emblem loads in shared branding and the logo links return home',
   await expect(page.locator('main img')).toHaveAttribute('src', /raaji-emblem\.webp/);
 });
 
-test('every service and price jump link navigates to its existing section', async ({ page }) => {
-  for (const path of ['/services', '/price-guide']) {
+test('the short mobile menu scrolls to its actions and reduced motion disables entrances', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 460 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.animate-page-enter').first()).toHaveCSS('animation-name', 'none');
+
+  const menu = page.getByRole('button', { name: 'Open navigation menu' });
+  await menu.click();
+  const drawer = page.getByRole('dialog', { name: 'Navigation menu' });
+  await expect(drawer).toHaveCSS('animation-name', 'none');
+  const enquire = drawer.getByRole('button', { name: 'Enquire Now' });
+  await enquire.scrollIntoViewIfNeeded();
+  await expect(enquire).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+});
+
+test('service jumps work and the price guide lists starting prices and ranges', async ({ page }) => {
+  for (const path of ['/services']) {
     await page.goto(path);
     const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
     expect(await links.count()).toBeGreaterThan(0);
@@ -153,6 +170,36 @@ test('every service and price jump link navigates to its existing section', asyn
       await expect(page.locator('[id=' + JSON.stringify(href!.slice(1)) + ']')).toBeAttached();
       await link.click();
       await expect(page).toHaveURL(path + href);
+    }
+    for (const image of await page.locator('main img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    await expect(page.locator('#blouses img')).toHaveAttribute('src', /blouse-tailoring\.webp/);
+  }
+  await page.goto('/price-guide');
+  await expect(page.getByRole('list', { name: 'Tailoring prices' })).toContainText('₹300–₹1,000');
+  await expect(page.getByRole('list', { name: 'Tailoring prices' })).toContainText('₹350–₹8,000');
+});
+
+test('both proprietor portraits load on About', async ({ page }) => {
+  await page.goto('/about');
+  for (const name of ['R. Jayaprakash', 'J. Muthulakshmi']) {
+    const photo = page.getByRole('img', { name, exact: true });
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test('services and gallery offer an estimate on WhatsApp for both branches', async ({ page }) => {
+  for (const path of ['/services', '/gallery']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: 'Have a design in mind?' })).toBeVisible();
+    for (const phone of ['919840577561', '919677112878']) {
+      const chat = page.locator('main a[href^="https://wa.me/' + phone + '?text="]');
+      await expect(chat).toHaveCount(1);
+      const url = new URL((await chat.getAttribute('href'))!);
+      expect(url.searchParams.get('text')).toContain('tailoring estimate');
     }
   }
 });
@@ -187,11 +234,6 @@ test('gallery filtering and price guide jump links navigate to relevant content'
       }
     }
   }
-  await page.goto('/price-guide');
-  const link = page.locator('main a[href^="#"]').first();
-  const href = await link.getAttribute('href');
-  expect(href).toBeTruthy();
-  await expect(page.locator('[id=' + JSON.stringify(href!.slice(1)) + ']')).toBeVisible();
 });
 
 test('FAQ accordion works from the keyboard', async ({ page }) => {

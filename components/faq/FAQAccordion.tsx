@@ -62,7 +62,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({
                 role="region"
                 aria-labelledby={`faq-question-${item.id}`}
                 className={clsx(
-                  "grid transition-all duration-300 ease-in-out motion-reduce:transition-none",
+                  "grid transition-[grid-template-rows,opacity] duration-300 ease-raaji motion-reduce:transition-none",
                   isOpen
                     ? "grid-rows-[1fr] opacity-100"
                     : "grid-rows-[0fr] opacity-0 pointer-events-none"

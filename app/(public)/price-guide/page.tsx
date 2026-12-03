@@ -1,29 +1,31 @@
-import { PricingHero } from '@/components/pricing/PricingHero';
-import { PricingDisclaimerBanner } from '@/components/pricing/PricingDisclaimerBanner';
-import { PricingCatalogue } from '@/components/pricing/PricingCatalogue';
-import { PricingFactors } from '@/components/pricing/PricingFactors';
-import { PricingPreparationChecklist } from '@/components/pricing/PricingPreparationChecklist';
-import { PricingInquiryCallout } from '@/components/pricing/PricingInquiryCallout';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
-import { contentDefaults, mergeContent } from '@/data/editorial';
-import { getPricingCards } from '@/lib/public-catalogue';
-import { getContent } from '@/utils/supabase/public-content';
+import { SectionContainer } from '@/components/layout/SectionContainer';
+import { getPriceGuide } from '@/lib/public-catalogue';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata('/price-guide');
 
 export default async function PriceGuidePage() {
-  const [content, cards] = await Promise.all([getContent(), getPricingCards()]);
-  const editorial = mergeContent(contentDefaults.editorial, content.get('editorial'));
+  const prices = await getPriceGuide();
   return (
     <>
       <Breadcrumbs path="/price-guide" />
-      <PricingHero title={editorial.pricingTitle} introduction={editorial.pricingIntroduction} jumpLinks={cards.map(({ id, title }) => ({ label: title, href: '#' + id }))} />
-      <PricingDisclaimerBanner />
-      <PricingCatalogue items={cards} />
-      <PricingFactors factors={editorial.pricingFactors} />
-      <PricingPreparationChecklist steps={editorial.pricingPreparation} />
-      <PricingInquiryCallout />
+      <SectionContainer padding="sm">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="font-serif text-4xl tracking-tight text-charcoal sm:text-6xl">Price Guide</h1>
+          <p className="mt-4 max-w-xl leading-relaxed text-charcoal-light">
+            Indicative stitching and finishing ranges, informed by Chennai tailoring prices. We confirm your quote after reviewing your fabric, design and finishing details.
+          </p>
+          <ul aria-label="Tailoring prices" className="mt-8 divide-y divide-rose-soft border-y border-rose-soft">
+            {prices.map(({ id, title, amount }) => (
+              <li key={id} id={id} className="grid scroll-mt-28 gap-1.5 py-4 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-5">
+                <span className="font-serif text-lg">{title}</span>
+                <span className="font-semibold text-wine">{amount}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </SectionContainer>
     </>
   );
 }

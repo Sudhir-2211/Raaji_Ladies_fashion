@@ -6,7 +6,6 @@ import { GalleryItem } from "@/data/galleryData";
 import { GalleryCard } from "./GalleryCard";
 import { GalleryFilterBar } from "./GalleryFilterBar";
 import { StitchingDetailsModal } from "./StitchingDetailsModal";
-import { GalleryInquiryCTA } from "./GalleryInquiryCTA";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Reveal } from "@/components/ui/Reveal";
 import { Scissors } from "lucide-react";
@@ -103,11 +102,11 @@ export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
       />
 
       {/* Grid of Design Cards */}
-      <div className="py-8 animate-in fade-in duration-500 ease-out">
+      <div className="py-6 sm:py-8">
         {filteredItems.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
             {filteredItems.slice(0, visibleCount).map((item, index) => (
-              <Reveal key={item.id} delay={Math.min(index * 100, 500)}>
+              <Reveal key={item.id} delay={(index % 3) * 55}>
                 <GalleryCard
                   item={item}
                   onOpenDetails={(selected) => setSelectedItemForModal(selected)}
@@ -117,7 +116,7 @@ export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
           </div>
         ) : (
           /* Empty Filter State */
-          <div className="py-16 text-center max-w-md mx-auto flex flex-col items-center animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="py-16 text-center max-w-md mx-auto flex flex-col items-center motion-safe:animate-page-enter">
             <div className="w-14 h-14 rounded-full bg-blush border border-wine/20 flex items-center justify-center text-wine mb-4">
               <Scissors className="w-7 h-7" />
             </div>
@@ -142,9 +141,6 @@ export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
           <button type="button" onClick={() => setVisibleCount((count) => count + 24)} className="rounded-lg border border-wine px-5 py-2.5 text-sm font-semibold text-wine">Load more designs</button>
         </div>
       )}
-
-      {/* Custom Inquiry Callout */}
-      <GalleryInquiryCTA />
 
       {/* Stitching Details Modal */}
       <StitchingDetailsModal

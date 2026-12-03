@@ -6,14 +6,14 @@ import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
 export function AboutVisit({ branches }: { branches: PublicBranch[] }) {
   if (!branches.length) return null;
   return (
-    <SectionContainer id="branches" bg="blush" padding="md" className="scroll-mt-28 border-b border-rose-soft/60">
+    <SectionContainer id="branches" bg="blush" padding="md" className="scroll-mt-32 border-b border-rose-soft/60">
       <div className="mx-auto max-w-6xl">
         <h2 className="mb-7 font-serif text-3xl font-medium tracking-tight sm:mb-9 sm:text-5xl">Visit Our Korattur Branches</h2>
         <div className="grid gap-x-12 sm:grid-cols-2">
         {branches.map((branch) => {
           const whatsapp = branch.whatsapp ? whatsappLink(branch.whatsapp) : undefined;
           return (
-            <article key={branch.id} id={'branch-' + branch.id} className="relative flex scroll-mt-28 flex-col items-start border-t border-rose/35 pt-5 pb-7 sm:pt-7">
+            <article key={branch.id} id={'branch-' + branch.id} className="relative flex scroll-mt-32 flex-col items-start border-t border-rose/35 pt-5 pb-7 sm:pt-7">
               <div className="flex items-start gap-3">
                 <MapPin aria-hidden="true" className="mt-1.5 size-5 shrink-0 text-wine" />
                 <div>

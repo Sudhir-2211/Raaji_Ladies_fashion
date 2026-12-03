@@ -3,6 +3,7 @@ import { GalleryHero } from '@/components/gallery/GalleryHero';
 import { StudioInspectionBar } from '@/components/gallery/StudioInspectionBar';
 import { GalleryGrid } from '@/components/gallery/GalleryGrid';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { EstimateCallout } from '@/components/layout/EstimateCallout';
 import { galleryItems, type GalleryItem } from '@/data/galleryData';
 import { pageMetadata } from '@/lib/seo';
 import { contentDefaults, mergeContent } from '@/data/editorial';
@@ -47,6 +48,7 @@ export default async function GalleryPage() {
       <Suspense fallback={<p className="py-12 text-center">Loading gallery…</p>}>
         <GalleryGrid dbItems={items} />
       </Suspense>
+      <EstimateCallout />
     </>
   );
 }

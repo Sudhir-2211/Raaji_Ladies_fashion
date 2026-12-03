@@ -30,13 +30,13 @@ export const Reveal: React.FC<RevealProps> = ({
   const getTransform = () => {
     switch (direction) {
       case "up":
-        return "translate-y-4";
+        return "translate-y-2.5";
       case "down":
-        return "-translate-y-4";
+        return "-translate-y-2.5";
       case "left":
-        return "translate-x-4";
+        return "translate-y-2.5 sm:translate-x-3 sm:translate-y-0";
       case "right":
-        return "-translate-x-4";
+        return "translate-y-2.5 sm:-translate-x-3 sm:translate-y-0";
       case "none":
       default:
         return "";
@@ -46,14 +46,14 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: Math.min(delay, 300) + "ms" }}
+      style={{ transitionDelay: Math.min(delay, 180) + "ms" }}
       className={twMerge(
         clsx(
-          "transition duration-500 ease-out",
+          "transition-[opacity,translate] duration-500 ease-raaji",
           !isVisible && "opacity-90",
           !isVisible && getTransform(),
           isVisible && "opacity-100 translate-y-0 translate-x-0",
-          "motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:translate-x-0",
+          "motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-none",
           className
         )
       )}

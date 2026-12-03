@@ -47,7 +47,8 @@ test('migration chain preserves content and limits database access to the intend
   assert.equal(await rowCount("SELECT id FROM gallery_items WHERE is_active AND fabric IS NULL AND occasion IS NULL"), 173);
   assert.equal(await rowCount("SELECT id FROM gallery_items WHERE is_active AND image_url NOT LIKE '/images/%'"), 0);
   assert.equal(await rowCount('SELECT id FROM site_content'), 4);
-  assert.equal(await rowCount("SELECT id FROM prices WHERE price_text LIKE '%₹%'"), 0);
+  assert.equal(await rowCount("SELECT id FROM prices WHERE price_text LIKE '%₹%'"), 10);
+  assert.equal(await rowCount('SELECT id FROM services s WHERE is_active AND NOT EXISTS (SELECT 1 FROM prices p WHERE p.service_id = s.id)'), 0);
 
   await query('INSERT INTO auth.users VALUES ($1), ($2)', [owner, visitor]);
   await query('INSERT INTO website_admins (user_id) VALUES ($1)', [owner]);
@@ -56,8 +57,7 @@ test('migration chain preserves content and limits database access to the intend
   await query("UPDATE gallery_items SET fabric = 'Linen' WHERE sample_code = 'BR-101'");
   await query('INSERT INTO enquiries (name, mobile, description, validated_submission) VALUES ($1,$2,$3,false)',
     ['Legacy enquiry', 'old number', 'Old format']);
-  await db.exec(migrations.at(-2));
-  await db.exec(migrations.at(-1));
+  for (const migration of migrations.slice(-3)) await db.exec(migration);
   assert.equal(await rowCount("SELECT id FROM categories WHERE description = 'Administrator edit'"), 1);
   assert.equal(await rowCount("SELECT id FROM gallery_items WHERE sample_code = 'BR-101' AND fabric = 'Linen'"), 1);
   assert.equal(await rowCount("SELECT id FROM site_content WHERE content->>'tagline' = 'Administrator edit'"), 1);
@@ -85,6 +85,7 @@ test('migration chain preserves content and limits database access to the intend
   assert.equal(await rowCount("SELECT id FROM enquiries WHERE branch_id = $1 AND status = 'new'", [branch]), 3);
 
   await role('authenticated', owner);
+  assert.equal(await rowCount("UPDATE prices SET price_text = '₹400–₹900' WHERE name = 'Shirt stitching (example)' RETURNING id"), 1);
   assert.equal(await rowCount('SELECT id FROM enquiries'), 4);
   assert.equal(await rowCount("UPDATE enquiries SET status = 'contacted' WHERE name = 'Legacy enquiry' RETURNING id"), 1);
   assert.equal(await rowCount("DELETE FROM enquiries WHERE name = 'Enquiry Test' RETURNING id"), 3);

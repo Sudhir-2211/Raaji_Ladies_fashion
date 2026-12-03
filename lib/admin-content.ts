@@ -24,7 +24,7 @@ export const adminCollections = {
   services: { label: 'Services', primary: 'name', fields: [
     name, slug, { key: 'subtitle', label: 'Subtitle' }, description,
     { key: 'key_aspects', label: 'Tailoring details (one per line)', kind: 'list' },
-    { key: 'gallery_link', label: 'Related gallery link' }, image, order, active,
+    { key: 'gallery_link', label: 'Related gallery link' }, { ...image, label: 'Service thumbnail path or Storage URL' }, order, active,
   ] },
   gallery_items: { label: 'Gallery', primary: 'title', fields: [
     { key: 'title', label: 'Title', required: true },
@@ -34,9 +34,7 @@ export const adminCollections = {
     { key: 'occasion', label: 'Occasion' }, order, active,
   ] },
   prices: { label: 'Price Guide', primary: 'name', fields: [
-    name, { key: 'price_text', label: 'Consultation or verified approximate price', required: true }, description,
-    { key: 'specifications', label: 'Design considerations (one per line)', kind: 'list' },
-    { key: 'recommendations', label: 'Recommendations (one per line)', kind: 'list' },
+    name, { key: 'price_text', label: 'Starting price or range (e.g. From ₹300 or ₹350–₹8,000)', required: true },
     category, { key: 'service_id', label: 'Related service', kind: 'select' }, order, active,
   ] },
   faqs: { label: 'FAQs', primary: 'question', fields: [
