@@ -34,7 +34,7 @@ export const AboutPeople = ({ proprietors, developerCredit, heading }: { proprie
             return (
               <Reveal key={person.name} delay={index * 150}>
                 <div
-                  className="bg-white rounded-2xl p-6 sm:p-8 border border-rose-soft/70 shadow-xs flex flex-col items-center text-center h-full hover:shadow-card transition-all duration-300"
+                  className="flex h-full flex-col items-center border-t border-rose-soft pt-6 text-center sm:pt-8"
                 >
                   {/* Photo Profile Slot with Monogram Fallback */}
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-cream border-2 border-gold/60 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-wine mb-4 shadow-inner overflow-hidden relative">
@@ -76,7 +76,7 @@ export const AboutPeople = ({ proprietors, developerCredit, heading }: { proprie
         {/* Part B: Developer Profile (Directly Below BOTH Proprietors, Horizontally Center-Aligned) */}
         <div className="pt-8 border-t border-rose-soft/60 flex justify-center">
           <Reveal delay={300} className="w-full max-w-lg">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-rose-soft/70 shadow-xs flex flex-col items-center text-center hover:shadow-card transition-all duration-300">
+            <div className="flex flex-col items-center px-4 pt-2 text-center">
               {/* Developer Photo Slot with Monogram Fallback */}
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-cream border-2 border-gold/60 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-wine mb-4 shadow-inner overflow-hidden relative">
                 {developerCredit.photoUrl && !developerImageError ? (

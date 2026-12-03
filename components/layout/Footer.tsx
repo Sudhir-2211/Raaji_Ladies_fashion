@@ -4,6 +4,7 @@ import { navItems } from '@/data/navigation';
 import type { PublicBranch } from '@/data/branches';
 import { callLink, whatsappLink } from '@/lib/branch-links';
 import { EnquireModal } from './EnquireModal';
+import { BrandMark } from './BrandMark';
 
 export function Footer({ branches, description, name, credit }: {
   branches: PublicBranch[];
@@ -16,7 +17,10 @@ export function Footer({ branches, description, name, credit }: {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-rose-soft/60 pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <Link href="/" className="font-serif font-bold text-wine">{name}</Link>
+            <Link href="/" className="inline-flex items-center gap-3 rounded-sm font-serif text-lg font-bold text-wine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine">
+              <BrandMark className="size-14 sm:size-16" />
+              <span>{name}</span>
+            </Link>
             <p className="text-sm leading-relaxed text-charcoal-light">{description}</p>
           </div>
           <nav aria-label="Footer navigation">

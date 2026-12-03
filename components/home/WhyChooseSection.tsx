@@ -1,7 +1,6 @@
 import React from "react";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { contentDefaults } from "@/data/editorial";
@@ -29,9 +28,9 @@ export const WhyChooseSection = ({ home }: { home: typeof contentDefaults.home }
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {home.whyChooseCards.map((item, index) => (
           <Reveal key={item.id} delay={index * 100}>
-            <Card hoverable padding="md" className="flex flex-col justify-between h-full">
+            <article className="flex h-full flex-col justify-between border-t border-rose-soft pt-5">
               <div>
-                <div className="w-12 h-12 rounded-lg bg-blush border border-wine/15 flex items-center justify-center mb-5">
+                <div className="mb-4 flex size-11 items-center justify-center rounded-full bg-blush">
                   {iconMap[item.iconName]}
                 </div>
 
@@ -49,7 +48,7 @@ export const WhyChooseSection = ({ home }: { home: typeof contentDefaults.home }
                   {item.tag}
                 </Badge>
               </div>
-            </Card>
+            </article>
           </Reveal>
         ))}
       </div>

@@ -9,6 +9,7 @@ import { Navigation } from './Navigation';
 import { MobileDrawer } from './MobileDrawer';
 import { ContactModal } from './ContactModal';
 import { EnquireModal } from './EnquireModal';
+import { BrandMark } from './BrandMark';
 
 export function Header({ branches, announcement }: { branches: PublicBranch[]; announcement: string }) {
   const [overlay, setOverlay] = useState<'menu' | 'contact' | 'enquiry' | null>(null);
@@ -16,12 +17,12 @@ export function Header({ branches, announcement }: { branches: PublicBranch[]; a
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-rose-soft/50 bg-white/95 shadow-sm backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-rose-soft/50 bg-cream/95 shadow-sm backdrop-blur-md">
         <AnnouncementBar text={announcement} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between gap-3">
-            <Link href="/" className="flex shrink-0 items-center gap-2 font-serif font-bold text-wine">
-              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-wine/30 text-xl">R</span>
+            <Link href="/" className="inline-flex min-w-0 items-center gap-3 rounded-sm font-serif font-bold text-wine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine">
+              <BrandMark />
               <span>Raaji Ladies Fashion</span>
             </Link>
             <Navigation />

@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 const routes = ['/', '/gallery', '/services', '/price-guide', '/faq', '/about'];
+const directions = [
+  { branch: 'Korattur (Bus Terminus)', place: 'ChIJiXPE84hjUjoRyhgcgolqgAI' },
+  { branch: 'Korattur (Near BV KG Block)', place: 'ChIJgV8MyItjUjoRWkkMcbABLxA' },
+];
+const mapsUrl = (place: string) => 'https://www.google.com/maps/search/?' + new URLSearchParams({
+  api: '1', query: 'Raaji Ladies Fashion, Korattur', query_place_id: place,
+});
 
 for (const width of [360, 390, 768, 1024, 1440, 1920]) {
   test('public routes render and fit at ' + width + 'px', async ({ page }) => {
@@ -30,31 +37,161 @@ test('contact selects a branch before showing verified phone and WhatsApp links'
   await contact.getByRole('button', { name: 'Korattur (Near BV KG Block)' }).click();
   await expect(contact.getByRole('link', { name: /Call/ })).toHaveAttribute('href', 'tel:+919677112878');
   await expect(contact.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/919677112878');
+  await expect(contact.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', mapsUrl(directions[1].place));
   await page.keyboard.press('Escape');
   await expect(contact).not.toBeVisible();
   await menu.click();
   await page.getByRole('navigation', { name: 'Mobile primary' }).getByRole('link', { name: 'About Us' }).click();
   await expect(page).toHaveURL('/about');
   await expect(page.locator('main').getByRole('link', { name: 'Directions' }).first())
-    .toHaveAttribute('href', 'https://share.google/j4mzEfa6xKWc6cEn8');
+    .toHaveAttribute('href', mapsUrl(directions[0].place));
+});
+
+test('about links scroll to their sections and both directions open the exact Google Maps listing', async ({ page, context }) => {
+  await context.route('https://www.google.com/maps/search/**', (route) => route.fulfill({
+    status: 200, contentType: 'text/plain', body: 'Google Maps destination checked separately',
+  }));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about');
+  await page.getByRole('link', { name: 'Our story', exact: true }).click();
+  await expect(page).toHaveURL(/#our-story$/);
+  await page.getByRole('link', { name: 'Visit the shop', exact: true }).click();
+  await expect(page).toHaveURL(/#branches$/);
+  const footerMaps = page.getByRole('contentinfo').getByRole('link', { name: 'View on Maps' });
+  for (const [index, location] of directions.entries()) {
+    const branch = page.locator('#branches article').filter({ has: page.getByRole('heading', { name: location.branch }) });
+    const destination = mapsUrl(location.place);
+    await expect(footerMaps.nth(index)).toHaveAttribute('href', destination);
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      branch.getByRole('link', { name: 'Directions' }).click(),
+    ]);
+    await popup.waitForURL(destination);
+    await popup.close();
+  }
+
+  await page.getByRole('banner').getByRole('button', { name: 'Contact Now' }).click();
+  const contact = page.getByRole('dialog', { name: 'Contact Now' });
+  for (const location of directions) {
+    await contact.getByRole('button', { name: location.branch }).click();
+    await expect(contact.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', mapsUrl(location.place));
+  }
+  await contact.getByRole('button', { name: 'Close contact' }).click();
+  await expect(contact).not.toBeVisible();
+});
+
+test('all main navigation items and each homepage category can be activated', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  for (const path of routes) {
+    const link = nav.locator('a[href="' + path + '"]');
+    await link.click();
+    await expect(page).toHaveURL(path);
+    await expect(link).toHaveAttribute('aria-current', 'page');
+  }
+  await nav.getByRole('link', { name: 'Home' }).click();
+  const selection = page.getByRole('button', { name: /^Select / });
+  await expect(selection).toHaveCount(4);
+  for (const button of await selection.all()) {
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+  }
+  const collection = page.locator('main a[href^="/gallery?category="]').last();
+  const href = await collection.getAttribute('href');
+  await collection.click();
+  await expect(page).toHaveURL(href!);
+});
+
+test('FAQ search, topic selection and reset controls respond to clicks', async ({ page }) => {
+  await page.goto('/faq');
+  const search = page.getByLabel('Search questions or tailoring topics');
+  await search.fill('zz-empty-test');
+  await expect(page.locator('button[aria-controls^="faq-answer"]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear search input' }).click();
+  await expect(search).toHaveValue('');
+  for (const topic of await page.locator('main button[aria-pressed]').all()) {
+    await topic.click();
+    await expect(topic).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
+test('the Raaji emblem loads in shared branding and the logo links return home', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/about');
+  const brandLink = (region: 'banner' | 'contentinfo') =>
+    page.getByRole(region).getByRole('link', { name: 'Raaji Ladies Fashion', exact: true });
+  const mark = brandLink('banner').locator('img');
+  await expect(mark).toHaveAttribute('src', /raaji-emblem\.webp/);
+  await expect.poll(() => mark.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const menu = page.getByRole('button', { name: 'Open navigation menu' });
+  await menu.click();
+  const drawer = page.getByRole('dialog', { name: 'Navigation menu' });
+  await expect(drawer.locator('img')).toHaveAttribute('src', /raaji-emblem\.webp/);
+  await drawer.getByRole('button', { name: 'Close menu' }).click();
+  await expect(drawer).not.toBeVisible();
+  await brandLink('banner').click();
+  await expect(page).toHaveURL('/');
+  await page.goto('/faq');
+  await expect(brandLink('contentinfo').locator('img')).toHaveAttribute('src', /raaji-emblem\.webp/);
+  await brandLink('contentinfo').click();
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /\/icon\.png/);
+  await page.goto('/admin/login');
+  await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
+  await expect(page.locator('main img')).toHaveAttribute('src', /raaji-emblem\.webp/);
+});
+
+test('every service and price jump link navigates to its existing section', async ({ page }) => {
+  for (const path of ['/services', '/price-guide']) {
+    await page.goto(path);
+    const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      const href = await link.getAttribute('href');
+      expect(href).toMatch(/^#/);
+      await expect(page.locator('[id=' + JSON.stringify(href!.slice(1)) + ']')).toBeAttached();
+      await link.click();
+      await expect(page).toHaveURL(path + href);
+    }
+  }
 });
 
 test('gallery filtering and price guide jump links navigate to relevant content', async ({ page }) => {
   await page.goto('/gallery?category=aari-work');
   await expect(page.getByRole('button', { name: /Aari Work Blouses/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('heading', { name: /Aari Work Blouses —/ }).first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Bridal Wear & Lehengas —/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /^Aari Work Blouses\b/ }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Bridal Wear & Lehengas\b/ })).toHaveCount(0);
   const details = page.getByRole('button', { name: 'View Stitching Details' }).first();
   await details.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(details).toBeFocused();
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(page.getByRole('button', { name: /All Works/ })).toHaveAttribute('aria-pressed', 'true');
+  const before = await page.getByRole('button', { name: 'View Stitching Details' }).count();
+  await page.getByRole('button', { name: 'Load more designs' }).click();
+  await expect.poll(() => page.getByRole('button', { name: 'View Stitching Details' }).count()).toBeGreaterThan(before);
+  for (const category of await page.locator('main button[aria-pressed]').all()) {
+    await category.click();
+    await expect(category).toHaveAttribute('aria-pressed', 'true');
+  }
+  for (const label of ['Fabric', 'Occasion']) {
+    const select = page.getByRole('combobox', { name: label, exact: true });
+    if (await select.count()) {
+      const firstOption = await select.locator('option').nth(1).getAttribute('value');
+      if (firstOption) {
+        await select.selectOption(firstOption);
+        await expect(select).toHaveValue(firstOption);
+      }
+    }
+  }
   await page.goto('/price-guide');
   const link = page.locator('main a[href^="#"]').first();
   const href = await link.getAttribute('href');
   expect(href).toBeTruthy();
-  await expect(page.locator(href!)).toBeVisible();
+  await expect(page.locator('[id=' + JSON.stringify(href!.slice(1)) + ']')).toBeVisible();
 });
 
 test('FAQ accordion works from the keyboard', async ({ page }) => {
@@ -84,9 +221,11 @@ test('enquiry client shows the server failure and retains the form at a small vi
 });
 
 test('anonymous admin access is redirected and the enquiry API rejects missing fields', async ({ request }) => {
-  const admin = await request.get('/admin/enquiries', { maxRedirects: 0 });
-  expect(admin.status()).toBe(307);
-  expect(admin.headers().location).toContain('/admin/login');
+  for (const route of ['', '/business', '/categories', '/services', '/prices', '/gallery', '/faqs', '/branches', '/enquiries']) {
+    const admin = await request.get('/admin' + route, { maxRedirects: 0 });
+    expect(admin.status(), route).toBe(307);
+    expect(admin.headers().location, route).toContain('/admin/login');
+  }
   const login = await request.get('/admin/login');
   expect(login.headers()['x-robots-tag']).toContain('noindex');
   expect(login.headers()['x-content-type-options']).toBe('nosniff');

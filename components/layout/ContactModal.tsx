@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { MapPin, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowUpRight, MapPin, MessageCircle, Phone, X } from 'lucide-react';
 import type { PublicBranch } from '@/data/branches';
 import { callLink, whatsappLink } from '@/lib/branch-links';
 import { Modal } from '@/components/ui/Modal';
@@ -55,6 +55,11 @@ export function ContactModal({ branches, isOpen, onClose }: {
               {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-green/10 p-3 text-sm font-medium text-green-dark">
                 <MessageCircle className="size-4" /> WhatsApp
               </a>}
+              {selected.google_maps_url && (
+                <a href={selected.google_maps_url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-wine p-3 text-sm font-semibold text-white transition-colors hover:bg-wine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
+                  <MapPin aria-hidden="true" className="size-4" /> Directions <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+              )}
             </div>
           )}
         </div>

@@ -7,20 +7,17 @@ export const AboutHighlights = ({ highlights }: { highlights: AboutHighlight[] }
   return (
     <SectionContainer bg="white" padding="sm" className="border-b border-rose-soft/40">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-x-8">
           {highlights.map((item, index) => (
             <Reveal key={item.num} delay={index * 100}>
               <div
-                className="bg-cream/50 rounded-2xl p-6 border border-rose-soft/70 shadow-2xs flex flex-col justify-between h-full hover:-translate-y-1 hover:shadow-card-hover transition-all duration-300"
+                className="h-full border-t border-rose-soft pt-3 sm:pt-4"
               >
-                <div className="text-[10px] font-sans font-bold tracking-widest text-rose uppercase mb-2">
-                  {item.num}
-                </div>
                 <div>
-                  <div className="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-1 tracking-tight">
+                  <div className="mb-1 font-serif text-xl font-medium tracking-tight text-wine sm:text-3xl">
                     {item.metric}
                   </div>
-                  <div className="font-sans text-xs text-charcoal-muted font-medium">
+                  <div className="font-sans text-xs leading-relaxed font-medium text-charcoal-muted sm:text-sm">
                     {item.label}
                   </div>
                 </div>

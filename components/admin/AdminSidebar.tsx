@@ -4,12 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from '@/app/admin/actions/session';
 import { adminLinks } from './admin-navigation';
+import { BrandMark } from '@/components/layout/BrandMark';
 
 export function AdminSidebar() {
   const path = usePathname();
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-rose-soft bg-white lg:flex">
-      <div className="border-b border-rose-soft p-6 font-serif font-bold text-wine">Raaji Ladies Fashion</div>
+      <div className="flex items-center gap-3 border-b border-rose-soft bg-cream p-5 font-serif font-bold text-wine">
+        <BrandMark />
+        <span>Raaji Ladies Fashion</span>
+      </div>
       <nav aria-label="Admin" className="flex-1 space-y-1 overflow-y-auto p-4">
         {adminLinks.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}

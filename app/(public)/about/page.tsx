@@ -44,7 +44,7 @@ export default async function AboutPage() {
           };
         }),
       }} />}
-      <AboutHero about={about} year={business.since} />
+      <AboutHero about={about} year={business.since} hasBranches={branches.length > 0} />
       <AboutHighlights highlights={highlights} />
       <AboutStory about={about} year={business.since} />
       <AboutVisit branches={branches} />

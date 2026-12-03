@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import { navItems } from '@/data/navigation';
 import { Modal } from '@/components/ui/Modal';
+import { BrandMark } from './BrandMark';
 
 export function MobileDrawer({ isOpen, onClose, onContact, onEnquire }: {
   isOpen: boolean;
@@ -18,7 +19,10 @@ export function MobileDrawer({ isOpen, onClose, onContact, onEnquire }: {
       className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xs bg-white text-charcoal shadow-2xl">
       <div className="flex min-h-full flex-col p-6">
         <div className="flex items-center justify-between border-b border-rose-soft pb-6">
-          <span className="font-serif font-bold text-wine">Raaji Ladies Fashion</span>
+          <span className="flex items-center gap-3 font-serif font-bold text-wine">
+            <BrandMark />
+            <span>Raaji Ladies Fashion</span>
+          </span>
           <button type="button" onClick={onClose} className="rounded-md p-2" aria-label="Close menu"><X className="size-5" /></button>
         </div>
         <nav aria-label="Mobile primary" className="flex flex-1 flex-col gap-1 py-6">
