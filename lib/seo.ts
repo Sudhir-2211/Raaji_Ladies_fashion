@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 
 export const brand = 'Raaji Ladies Fashion';
+export const productionSiteOrigin = 'https://www.raajifashion.studio';
 
 export function siteOrigin() {
+  if (process.env.VERCEL_ENV === 'production') return productionSiteOrigin;
+
   const configured = process.env.SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined);
   if (!configured) return undefined;

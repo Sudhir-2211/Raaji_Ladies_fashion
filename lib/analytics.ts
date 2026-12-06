@@ -1,6 +1,6 @@
-import { brand, publicPages, type PublicPage } from '@/lib/seo';
+import { brand, productionSiteOrigin, publicPages, type PublicPage } from '@/lib/seo';
 
-export const analyticsOrigin = 'https://www.raajifashion.studio';
+export const analyticsOrigin = productionSiteOrigin;
 export const analyticsPreference = 'raaji-analytics-consent-v1';
 
 const adConsent = {
