@@ -68,8 +68,7 @@ export function activateAnalytics(id: string) {
     };
     browser.gtag('consent', 'default', { ...adConsent, analytics_storage: 'denied' });
     browser.gtag('consent', 'update', { ...adConsent, analytics_storage: 'granted' });
-    browser.gtag('js', new Date());
-    browser.gtag('config', id, {
+    const tagConfig = {
       ...pageParams(page),
       send_page_view: false,
       allow_google_signals: false,
@@ -78,7 +77,11 @@ export function activateAnalytics(id: string) {
       cookie_flags: 'SameSite=Lax;Secure',
       cookie_expires: 15552000,
       cookie_update: false,
-    });
+    };
+    // Apply these defaults before Google initializes the destination.
+    browser.gtag('set', tagConfig);
+    browser.gtag('js', new Date());
+    browser.gtag('config', id, tagConfig);
     configuredId = id;
 
     const script = document.createElement('script');

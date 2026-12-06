@@ -82,12 +82,16 @@ test('consent controls tag loading, six page views and category tracking', async
     type: 'page_view',
     parameters: { page_location: origin + '/', page_title: 'Home | Raaji Ladies Fashion', page_referrer: '', send_to: id },
   }]);
-  const config = await page.evaluate(() => (window.dataLayer ?? [])
-    .map((entry) => Array.from(entry as ArrayLike<unknown>)).find(([command]) => command === 'config'));
-  expect(config).toEqual(['config', id, expect.objectContaining({
+  const initialization = await page.evaluate(() => (window.dataLayer ?? [])
+    .map((entry) => Array.from(entry as ArrayLike<unknown>))
+    .filter(([command]) => command === 'set' || command === 'js' || command === 'config'));
+  const privateDefaults = expect.objectContaining({
     send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
     page_location: origin + '/', page_referrer: '',
-  })]);
+  });
+  expect(initialization).toEqual([
+    ['set', privateDefaults], ['js', expect.anything()], ['config', id, privateDefaults],
+  ]);
 
   await page.getByRole('button', { name: /Select Aari Work/ }).press('Enter');
   expect(await events(page, 'gallery_view')).toEqual([expect.objectContaining({
