@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { GalleryItem } from "@/data/galleryData";
 import { GalleryCard } from "./GalleryCard";
 import { GalleryFilterBar } from "./GalleryFilterBar";
@@ -11,29 +11,19 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Scissors } from "lucide-react";
 import { setAnalyticsGalleryCategory, trackAnalytics } from "@/lib/analytics";
 
-export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
+export const GalleryGrid = ({ dbItems, categoryParam }: { dbItems: GalleryItem[]; categoryParam: string | null }) => {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const itemsToUse = dbItems;
 
-  // Read initial category from URL query or default to 'all'
-  const categoryParam = searchParams.get("category");
-  const initialCategory = categoryParam || "all";
-
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState(categoryParam || "all");
   const [selectedFabric, setSelectedFabric] = useState<string>("all");
   const [selectedOccasion, setSelectedOccasion] = useState<string>("all");
   const [visibleCount, setVisibleCount] = useState(24);
   const [selectedItemForModal, setSelectedItemForModal] = useState<GalleryItem | null>(null);
 
-  // Sync state if URL search param changes
   useEffect(() => {
-    if (categoryParam) {
-      setSelectedCategory(categoryParam);
-    } else {
-      setSelectedCategory("all");
-    }
+    setSelectedCategory(categoryParam || "all");
   }, [categoryParam]);
 
   // Handle category change and reflect in URL query

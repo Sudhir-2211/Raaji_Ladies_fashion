@@ -204,7 +204,22 @@ test('services and gallery offer an estimate on WhatsApp for both branches', asy
   }
 });
 
-test('gallery filtering and price guide jump links navigate to relevant content', async ({ page }) => {
+test.describe('gallery before hydration', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+
+  test('initial HTML contains the unfiltered and category-specific gallery cards', async ({ page }) => {
+    await page.goto('/gallery');
+    await expect(page.getByRole('button', { name: /All Works/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'View Stitching Details' })).toHaveCount(24);
+
+    await page.goto('/gallery?category=aari-work');
+    await expect(page.getByRole('button', { name: /Aari Work Blouses/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: /^Aari Work Blouses\b/ }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Bridal Wear & Lehengas\b/ })).toHaveCount(0);
+  });
+});
+
+test('gallery filters, history and stitching details work after hydration', async ({ page }) => {
   await page.goto('/gallery?category=aari-work');
   await expect(page.getByRole('button', { name: /Aari Work Blouses/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('heading', { name: /^Aari Work Blouses\b/ }).first()).toBeVisible();
@@ -216,6 +231,11 @@ test('gallery filtering and price guide jump links navigate to relevant content'
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(details).toBeFocused();
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(page).toHaveURL('/gallery');
+  await expect(page.getByRole('button', { name: /All Works/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.goBack();
+  await expect(page.getByRole('button', { name: /Aari Work Blouses/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.goForward();
   await expect(page.getByRole('button', { name: /All Works/ })).toHaveAttribute('aria-pressed', 'true');
   const before = await page.getByRole('button', { name: 'View Stitching Details' }).count();
   await page.getByRole('button', { name: 'Load more designs' }).click();

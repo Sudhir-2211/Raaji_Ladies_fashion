@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { GalleryHero } from '@/components/gallery/GalleryHero';
 import { StudioInspectionBar } from '@/components/gallery/StudioInspectionBar';
 import { GalleryGrid } from '@/components/gallery/GalleryGrid';
@@ -37,17 +36,16 @@ async function getGallery(): Promise<GalleryItem[]> {
   }
 }
 
-export default async function GalleryPage() {
-  const [items, content] = await Promise.all([getGallery(), getContent()]);
+export default async function GalleryPage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
+  const [items, content, { category }] = await Promise.all([getGallery(), getContent(), searchParams]);
+  const categoryParam = (Array.isArray(category) ? category[0] : category) ?? null;
   const editorial = mergeContent(contentDefaults.editorial, content.get('editorial'));
   return (
     <>
       <Breadcrumbs path="/gallery" />
       <GalleryHero title={editorial.galleryTitle} introduction={editorial.galleryIntroduction} />
       <StudioInspectionBar />
-      <Suspense fallback={<p className="py-12 text-center">Loading gallery…</p>}>
-        <GalleryGrid dbItems={items} />
-      </Suspense>
+      <GalleryGrid dbItems={items} categoryParam={categoryParam} />
       <EstimateCallout />
     </>
   );
