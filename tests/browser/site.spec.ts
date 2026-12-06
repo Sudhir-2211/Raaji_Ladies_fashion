@@ -159,7 +159,7 @@ test('the short mobile menu scrolls to its actions and reduced motion disables e
   await expect(menu).toBeFocused();
 });
 
-test('service jumps work and the price guide lists starting prices and ranges', async ({ page }) => {
+test('service jumps work and unavailable prices point to a consultation', async ({ page }) => {
   for (const path of ['/services']) {
     await page.goto(path);
     const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
@@ -177,14 +177,16 @@ test('service jumps work and the price guide lists starting prices and ranges', 
     }
     await expect(page.locator('#blouses img')).toHaveAttribute('src', /blouse-tailoring\.webp/);
   }
+  await expect(page.locator('#blouses')).toContainText('Pricing confirmed at consultation');
   await page.goto('/price-guide');
-  await expect(page.getByRole('list', { name: 'Tailoring prices' })).toContainText('₹300–₹1,000');
-  await expect(page.getByRole('list', { name: 'Tailoring prices' })).toContainText('₹350–₹8,000');
+  const prices = page.getByRole('list', { name: 'Tailoring prices' });
+  await expect(prices.getByRole('listitem').filter({ has: page.getByText('Blouse Tailoring', { exact: true }) })).toContainText('Ask for an estimate');
+  await expect(prices).not.toContainText('₹');
 });
 
-test('both proprietor portraits load on About', async ({ page }) => {
+test('both proprietor portraits and the developer portrait load on About', async ({ page }) => {
   await page.goto('/about');
-  for (const name of ['R. Jayaprakash', 'J. Muthulakshmi']) {
+  for (const name of ['R. Jayaprakash', 'J. Muthulakshmi', 'Sudhir Kumar J']) {
     const photo = page.getByRole('img', { name, exact: true });
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

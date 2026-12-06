@@ -24,22 +24,10 @@ const descriptions = [
   ['saree-care', 'Saree Care & Finishing', 'Bring your saree to discuss the finishing it needs.', '/images/services/saree-finishing.webp'],
 ] as const;
 
-const marketEstimates: Record<string, string> = {
-  bridal: '₹1,500–₹8,000',
-  'aari-work': '₹1,500–₹6,000',
-  embroidery: '₹700–₹4,000',
-  scallop: '₹800–₹2,500',
-  'designer-blouses': '₹700–₹2,500',
-  blouses: '₹300–₹1,000',
-  'salwar-kurtis': '₹500–₹1,800',
-  'lehengas-festive': '₹1,200–₹4,500',
-  'saree-care': '₹80–₹400',
-};
-
 export const serviceCategories: ServiceCategory[] = descriptions.map(([id, title, description, imageUrl], index) => ({
   id, title, description, imageUrl: imageUrl ?? serviceProcessImage(title), categoryNum: 'CATEGORY 0' + (index + 1),
   subtitle: '', keyAspects: [], galleryLink: index < 5 ? '/gallery?category=' + id : '/gallery',
-  galleryLinkText: 'View Designs', priceText: marketEstimates[id],
+  galleryLinkText: 'View Designs',
 }));
 
 export function serviceProcessImage(title: string) {

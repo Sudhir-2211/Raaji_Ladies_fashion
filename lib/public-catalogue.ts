@@ -15,10 +15,7 @@ export const getPriceGuide = cache(async () => {
   if (prices !== null) {
     return prices.map(({ id, name, price_text }) => ({ id, title: name, amount: price_text }));
   }
-  return [
-    ...serviceCategories.map(({ id, title, priceText }) => ({ id, title, amount: priceText ?? 'Ask for an estimate' })),
-    { id: 'shirt-example', title: 'Shirt stitching (example)', amount: '₹350–₹8,000' },
-  ];
+  return serviceCategories.map(({ id, title }) => ({ id, title, amount: 'Ask for an estimate' }));
 });
 
 export const getServices = cache(async (): Promise<ServiceCategory[]> => {

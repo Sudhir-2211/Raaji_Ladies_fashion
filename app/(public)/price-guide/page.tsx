@@ -14,7 +14,7 @@ export default async function PriceGuidePage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="font-serif text-4xl tracking-tight text-charcoal sm:text-6xl">Price Guide</h1>
           <p className="mt-4 max-w-xl leading-relaxed text-charcoal-light">
-            Indicative stitching and finishing ranges, informed by Chennai tailoring prices. We confirm your quote after reviewing your fabric, design and finishing details.
+            These are estimates for stitching and finishing fabric you bring. The final quote can vary from the listed range depending on the design, fabric, lining and detailing. We confirm the price at consultation.
           </p>
           <ul aria-label="Tailoring prices" className="mt-8 divide-y divide-rose-soft border-y border-rose-soft">
             {prices.map(({ id, title, amount }) => (
