@@ -1,4 +1,7 @@
 const production = process.env.NODE_ENV === 'production';
+const analyticsEnabled = production && process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production'
+  && /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? '');
+const analyticsPages = ['/', '/gallery', '/services', '/price-guide', '/faq', '/about'];
 
 let imageHost;
 try {
@@ -10,17 +13,19 @@ try {
   // A site without Supabase settings can render its local image assets.
 }
 
-const contentSecurityPolicy = [
+const analyticsEndpoints = ' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com';
+const contentSecurityPolicy = (allowAnalytics = false) => [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline'" + (production ? '' : " 'unsafe-eval'"),
+  "script-src 'self' 'unsafe-inline'" + (production ? '' : " 'unsafe-eval'") +
+    (allowAnalytics ? ' https://www.googletagmanager.com' : ''),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob:" + (allowAnalytics ? analyticsEndpoints : ''),
   "font-src 'self'",
-  "connect-src 'self'" + (production ? '' : ' ws:'),
+  "connect-src 'self'" + (production ? '' : ' ws:') + (allowAnalytics ? analyticsEndpoints : ''),
 ].join('; ');
 
 /** @type {import('next').NextConfig} */
@@ -38,7 +43,7 @@ const nextConfig = {
       {
         source: '/:path*',
         headers: [
-          { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+          { key: 'Content-Security-Policy', value: contentSecurityPolicy() },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -47,6 +52,11 @@ const nextConfig = {
           ...(process.env.VERCEL_ENV === 'preview' ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
         ],
       },
+      ...(analyticsEnabled ? analyticsPages.map((source) => ({
+        source,
+        has: [{ type: 'host', value: 'www\\.raajifashion\\.studio' }],
+        headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy(true) }],
+      })) : []),
       {
         source: '/admin/:path*',
         headers: [

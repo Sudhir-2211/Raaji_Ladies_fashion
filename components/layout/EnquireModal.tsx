@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import type { PublicBranch } from '@/data/branches';
 import { enquiryFields } from '@/lib/enquiries';
 import { Modal } from '@/components/ui/Modal';
+import { trackAnalytics } from '@/lib/analytics';
 
 const fieldClass = 'w-full rounded-lg border border-charcoal/20 px-4 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-wine';
 
@@ -16,11 +17,12 @@ export function EnquireModal({ branches, isOpen, onClose }: {
   const [internalOpen, setOpen] = useState(false);
   const open = isOpen ?? internalOpen;
   const [loading, setLoading] = useState(false);
+  const submitting = useRef(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
 
   function close() {
-    if (loading) return;
+    if (submitting.current) return;
     if (onClose) onClose();
     else setOpen(false);
     setSuccess(false);
@@ -29,7 +31,8 @@ export function EnquireModal({ branches, isOpen, onClose }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (loading) return;
+    if (submitting.current) return;
+    submitting.current = true;
     const data = Object.fromEntries(new FormData(event.currentTarget));
     setError('');
     setLoading(true);
@@ -40,11 +43,14 @@ export function EnquireModal({ branches, isOpen, onClose }: {
         body: JSON.stringify(data),
       });
       const result = await response.json();
-      if (response.ok) setSuccess(true);
-      else setError(result.message);
+      if (response.ok) {
+        setSuccess(true);
+        if (response.status === 201) trackAnalytics({ name: 'generate_lead' });
+      } else setError(result.message);
     } catch {
       setError('Please check your connection or contact your branch directly.');
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   }
@@ -73,7 +79,8 @@ export function EnquireModal({ branches, isOpen, onClose }: {
               {error && <p role="alert" className="rounded-lg bg-blush p-3 text-sm text-wine">{error}</p>}
               <label className="block space-y-1 text-sm font-medium">
                 <span>Preferred branch</span>
-                <select name="branch_id" required defaultValue="" className={fieldClass}>
+                <select name="branch_id" required defaultValue="" className={fieldClass}
+                  onChange={(event) => trackAnalytics({ name: 'branch_select', branchId: event.currentTarget.value, source: 'enquiry_form' })}>
                   <option value="" disabled>Choose a branch</option>
                   {branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
                 </select>

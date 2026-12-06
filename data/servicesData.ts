@@ -1,5 +1,6 @@
 export interface ServiceCategory {
   id: string;
+  analyticsId?: string;
   categoryNum: string;
   title: string;
   subtitle: string;

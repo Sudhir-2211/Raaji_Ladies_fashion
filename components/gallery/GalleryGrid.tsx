@@ -9,6 +9,7 @@ import { StitchingDetailsModal } from "./StitchingDetailsModal";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Reveal } from "@/components/ui/Reveal";
 import { Scissors } from "lucide-react";
+import { setAnalyticsGalleryCategory, trackAnalytics } from "@/lib/analytics";
 
 export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
   const router = useRouter();
@@ -64,6 +65,14 @@ export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
     }
     return [{ id: "all", label: "All Works", count: itemsToUse.length }, ...options.values()];
   }, [itemsToUse]);
+
+  const cataloguedCategory = itemsToUse.find(({ category }) => category === categoryParam);
+  const categoryId = cataloguedCategory?.categoryId ?? cataloguedCategory?.category;
+  useEffect(() => {
+    setAnalyticsGalleryCategory(categoryParam, !categoryParam || categoryParam === "all" ? "all" : categoryId);
+  }, [categoryId, categoryParam]);
+  useEffect(() => () => setAnalyticsGalleryCategory(null), []);
+
   const fabrics = [...new Set(itemsToUse.map(({ fabric }) => fabric).filter(Boolean))].sort();
   const occasions = [...new Set(itemsToUse.map(({ occasion }) => occasion).filter(Boolean))].sort();
 
@@ -109,7 +118,10 @@ export const GalleryGrid = ({ dbItems }: { dbItems: GalleryItem[] }) => {
               <Reveal key={item.id} delay={(index % 3) * 55}>
                 <GalleryCard
                   item={item}
-                  onOpenDetails={(selected) => setSelectedItemForModal(selected)}
+                  onOpenDetails={(selected) => {
+                    setSelectedItemForModal(selected);
+                    trackAnalytics({ name: 'gallery_view', categoryId: selected.categoryId ?? selected.category, action: 'details' });
+                  }}
                 />
               </Reveal>
             ))}

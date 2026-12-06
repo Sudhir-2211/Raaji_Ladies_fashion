@@ -19,7 +19,7 @@ async function getGallery(): Promise<GalleryItem[]> {
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await database.from('gallery_items')
-      .select('id,sample_code,title,description,image_url,alt_text,fabric,occasion,categories(slug,name)')
+      .select('id,sample_code,title,description,image_url,alt_text,fabric,occasion,categories(id,slug,name)')
       .eq('is_active', true).order('display_order').order('id').range(offset, offset + pageSize - 1);
     if (error || !data) return galleryItems;
     for (const row of data) {
@@ -28,7 +28,7 @@ async function getGallery(): Promise<GalleryItem[]> {
       gallery.push({
         id: row.id, sampleCode: row.sample_code ?? 'REF-' + row.id.slice(0, 8).toUpperCase(),
         title, description: row.description ?? '', imageUrl: row.image_url,
-        category: category?.slug ?? '', categoryLabel: category?.name ?? 'Tailoring designs',
+        category: category?.slug ?? '', categoryId: category?.id, categoryLabel: category?.name ?? 'Tailoring designs',
         fabric: row.fabric ?? '', fabricBadge: row.fabric ?? '', occasion: row.occasion ?? '',
         featureTag: category?.name ?? 'Design reference', imagePlaceholderAlt: row.alt_text ?? title, structuralHighlights: [],
       });

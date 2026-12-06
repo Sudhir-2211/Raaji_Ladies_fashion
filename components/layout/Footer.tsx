@@ -5,12 +5,15 @@ import type { PublicBranch } from '@/data/branches';
 import { callLink, whatsappLink } from '@/lib/branch-links';
 import { EnquireModal } from './EnquireModal';
 import { BrandMark } from './BrandMark';
+import { AnalyticsPrivacy } from './AnalyticsPrivacy';
+import { contactTracking } from '@/lib/analytics';
 
-export function Footer({ branches, description, name, credit }: {
+export function Footer({ branches, description, name, credit, analyticsId }: {
   branches: PublicBranch[];
   description: string;
   name: string;
   credit: string;
+  analyticsId?: string;
 }) {
   return (
     <footer id="contact" className="border-t border-rose-soft/60 bg-blush pb-8 pt-16 text-charcoal">
@@ -45,9 +48,9 @@ export function Footer({ branches, description, name, credit }: {
                 return (
                   <div key={branch.id} className="space-y-1.5">
                     <p className="font-medium">{branch.name}</p>
-                    <a href={callLink(branch.phone)} className="flex items-center gap-2 hover:text-wine"><Phone className="size-3 text-wine" /> {branch.phone}</a>
-                    {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-wine"><MessageSquare className="size-3 text-wine" /> WhatsApp</a>}
-                    {branch.google_maps_url && <a href={branch.google_maps_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-wine"><MapPin className="size-3 text-wine" /> View on Maps</a>}
+                    <a href={callLink(branch.phone)} {...contactTracking('phone_click', branch.id, 'footer')} className="flex items-center gap-2 hover:text-wine"><Phone className="size-3 text-wine" /> {branch.phone}</a>
+                    {whatsapp && <a href={whatsapp} {...contactTracking('whatsapp_click', branch.id, 'footer')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-wine"><MessageSquare className="size-3 text-wine" /> WhatsApp</a>}
+                    {branch.google_maps_url && <a href={branch.google_maps_url} {...contactTracking('directions_click', branch.id, 'footer')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-wine"><MapPin className="size-3 text-wine" /> View on Maps</a>}
                   </div>
                 );
               })}
@@ -57,6 +60,7 @@ export function Footer({ branches, description, name, credit }: {
         </div>
         <div className="flex flex-col justify-between gap-4 pt-8 text-xs text-charcoal-muted sm:flex-row">
           <p>© {new Date().getFullYear()} {name}. All rights reserved.</p>
+          {analyticsId && <AnalyticsPrivacy measurementId={analyticsId} />}
           <p className="font-medium text-wine">{credit}</p>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { CategoryItem } from "@/data/homeData";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRight, Scissors } from "lucide-react";
 import { clsx } from "clsx";
+import { trackAnalytics } from "@/lib/analytics";
 
 export interface CategoryCardProps {
   category: CategoryItem;
@@ -64,7 +65,10 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
           </>
         )}
       </div>
-      <button type="button" onClick={onHover} aria-pressed={isExpanded}
+      <button type="button" onClick={() => {
+        onHover?.();
+        trackAnalytics({ name: 'gallery_view', categoryId: category.analyticsId ?? category.id, action: 'home_category' });
+      }} aria-pressed={isExpanded}
         aria-label={'Select ' + category.title}
         className="absolute inset-x-0 top-0 z-10 aspect-[4/3] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-wine" />
 

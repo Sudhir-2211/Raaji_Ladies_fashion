@@ -49,6 +49,8 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
           <div className="absolute bottom-4 right-4 z-10">
             <Link
               href={category.galleryLink}
+              data-service-category={category.analyticsId ?? category.id}
+              data-service-action="view_designs"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-wine text-xs font-bold shadow-md backdrop-blur-xs transition-all hover:scale-105"
             >
               <span>View Designs</span>
@@ -107,6 +109,8 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
 
             <Link
               href={category.galleryLink}
+              data-service-category={category.analyticsId ?? category.id}
+              data-service-action="view_designs"
               className="group/btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-wine text-white text-xs font-semibold hover:bg-wine-dark transition-all shadow-sm w-full sm:w-auto"
             >
               <span>{category.galleryLinkText}</span>

@@ -3,6 +3,7 @@ export interface GalleryItem {
   sampleCode: string;
   title: string;
   category: string;
+  categoryId?: string;
   categoryLabel: string;
   fabric: string;
   fabricBadge: string;

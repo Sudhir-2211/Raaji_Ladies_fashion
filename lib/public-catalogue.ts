@@ -30,6 +30,7 @@ export const getServices = cache(async (): Promise<ServiceCategory[]> => {
   return result?.data?.map((service, index) => {
     return {
       id: service.slug && !result.data.some((other) => other.id !== service.id && other.slug === service.slug) ? service.slug : service.id,
+      analyticsId: service.id,
       categoryNum: 'CATEGORY ' + String(index + 1).padStart(2, '0'),
       title: service.name, subtitle: service.subtitle ?? '', description: service.description ?? '',
       keyAspects: service.key_aspects ?? [],

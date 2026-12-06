@@ -18,7 +18,7 @@ export default async function ServicesPage() {
     <>
       <Breadcrumbs path="/services" />
       <ServicesHero title={editorial.servicesTitle} introduction={editorial.servicesIntroduction}
-        jumpLinks={services.map(({ id, title }) => ({ label: title, href: '#' + id }))} />
+        jumpLinks={services.map(({ id, title, analyticsId }) => ({ label: title, href: '#' + id, serviceCategoryId: analyticsId ?? id }))} />
       <FabricMeterageGuide guidance={editorial.fabricGuidance} />
       <ServicesCatalogue services={services} />
       <ServiceJourneyStrip stages={mergeContent(contentDefaults.home, content.get('home')).dressMakingStages} />

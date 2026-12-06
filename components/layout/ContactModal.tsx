@@ -5,6 +5,7 @@ import { ArrowUpRight, MapPin, MessageCircle, Phone, X } from 'lucide-react';
 import type { PublicBranch } from '@/data/branches';
 import { callLink, whatsappLink } from '@/lib/branch-links';
 import { Modal } from '@/components/ui/Modal';
+import { contactTracking, trackAnalytics } from '@/lib/analytics';
 
 export function ContactModal({ branches, isOpen, onClose }: {
   branches: PublicBranch[];
@@ -41,7 +42,11 @@ export function ContactModal({ branches, isOpen, onClose }: {
           <div className="space-y-2">
             {branches.map((branch) => (
               <button type="button" key={branch.id} aria-pressed={branch.id === branchId}
-                onClick={() => setBranchId(branch.id)}
+                onClick={() => {
+                  if (branch.id === branchId) return;
+                  setBranchId(branch.id);
+                  trackAnalytics({ name: 'branch_select', branchId: branch.id, source: 'contact_modal' });
+                }}
                 className="flex w-full items-center gap-2 rounded-lg border border-rose-soft px-3 py-2.5 text-left text-sm aria-pressed:bg-blush aria-pressed:text-wine">
                 <MapPin className="size-4 shrink-0" /> {branch.name}
               </button>
@@ -49,14 +54,14 @@ export function ContactModal({ branches, isOpen, onClose }: {
           </div>
           {selected && (
             <div className="space-y-2 border-t border-rose-soft pt-3">
-              <a href={callLink(selected.phone)} className="flex items-center justify-center gap-2 rounded-lg bg-cream p-3 text-sm font-medium">
+              <a href={callLink(selected.phone)} {...contactTracking('phone_click', selected.id, 'contact_modal')} className="flex items-center justify-center gap-2 rounded-lg bg-cream p-3 text-sm font-medium">
                 <Phone className="size-4" /> Call {selected.phone}
               </a>
-              {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-green/10 p-3 text-sm font-medium text-green-dark">
+              {whatsapp && <a href={whatsapp} {...contactTracking('whatsapp_click', selected.id, 'contact_modal')} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-green/10 p-3 text-sm font-medium text-green-dark">
                 <MessageCircle className="size-4" /> WhatsApp
               </a>}
               {selected.google_maps_url && (
-                <a href={selected.google_maps_url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-wine p-3 text-sm font-semibold text-white transition-colors hover:bg-wine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
+                <a href={selected.google_maps_url} {...contactTracking('directions_click', selected.id, 'contact_modal')} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-wine p-3 text-sm font-semibold text-white transition-colors hover:bg-wine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
                   <MapPin aria-hidden="true" className="size-4" /> Directions <ArrowUpRight aria-hidden="true" className="size-4" />
                 </a>
               )}

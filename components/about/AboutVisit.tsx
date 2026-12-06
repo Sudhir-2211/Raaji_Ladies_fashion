@@ -2,6 +2,7 @@ import type { PublicBranch } from '@/data/branches';
 import { callLink, whatsappLink } from '@/lib/branch-links';
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { contactTracking } from '@/lib/analytics';
 
 export function AboutVisit({ branches }: { branches: PublicBranch[] }) {
   if (!branches.length) return null;
@@ -23,12 +24,12 @@ export function AboutVisit({ branches }: { branches: PublicBranch[] }) {
               </div>
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5 text-sm font-semibold">
                 {branch.google_maps_url && (
-                  <a href={branch.google_maps_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wine px-4 text-white transition-colors hover:bg-wine-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine">
+                  <a href={branch.google_maps_url} {...contactTracking('directions_click', branch.id, 'about_branches')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-wine px-4 text-white transition-colors hover:bg-wine-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine">
                     Directions <ArrowUpRight aria-hidden="true" className="size-4" />
                   </a>
                 )}
-                <a href={callLink(branch.phone)} className="inline-flex min-h-11 items-center gap-1.5 text-wine underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine"><Phone aria-hidden="true" className="size-4" />{branch.phone}</a>
-                {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-green-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-dark"><MessageCircle aria-hidden="true" className="size-4" />WhatsApp</a>}
+                <a href={callLink(branch.phone)} {...contactTracking('phone_click', branch.id, 'about_branches')} className="inline-flex min-h-11 items-center gap-1.5 text-wine underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine"><Phone aria-hidden="true" className="size-4" />{branch.phone}</a>
+                {whatsapp && <a href={whatsapp} {...contactTracking('whatsapp_click', branch.id, 'about_branches')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-green-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-dark"><MessageCircle aria-hidden="true" className="size-4" />WhatsApp</a>}
               </div>
             </article>
           );

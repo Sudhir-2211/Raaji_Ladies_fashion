@@ -1,6 +1,7 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { getPublicBranches } from '@/utils/supabase/public-content';
 import { whatsappLink } from '@/lib/branch-links';
+import { contactTracking } from '@/lib/analytics';
 import { SectionContainer } from './SectionContainer';
 
 export async function EstimateCallout() {
@@ -21,6 +22,7 @@ export async function EstimateCallout() {
             const chat = branch.whatsapp && whatsappLink(branch.whatsapp);
             return chat ? (
               <a key={branch.id} href={chat + '?text=' + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer"
+                {...contactTracking('whatsapp_click', branch.id, 'estimate_callout')}
                 className="flex min-h-12 items-center gap-3 rounded-full bg-cream px-4 py-2 text-sm font-semibold text-wine hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream">
                 <MessageCircle aria-hidden="true" className="size-4 shrink-0" />
                 <span>WhatsApp · {branch.name}</span>

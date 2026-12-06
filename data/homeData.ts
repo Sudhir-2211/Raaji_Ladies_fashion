@@ -16,6 +16,7 @@ export interface JourneyStage {
 
 export interface CategoryItem {
   id: string;
+  analyticsId?: string;
   categoryNum: string;
   title: string;
   label: string;
