@@ -1,10 +1,11 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
 import { getPublicBranches } from '@/utils/supabase/public-content';
 import { whatsappLink } from '@/lib/branch-links';
 import { contactTracking } from '@/lib/analytics';
 import { SectionContainer } from './SectionContainer';
 
-export async function EstimateCallout() {
+export async function EstimateCallout({ page }: { page: 'gallery' | 'services' }) {
   const branches = await getPublicBranches();
   const message = 'Hi Raaji Ladies Fashion, I have a design in mind and would like a tailoring estimate.';
 
@@ -15,6 +16,11 @@ export async function EstimateCallout() {
           <h2 className="font-serif text-3xl font-medium sm:text-4xl">Have a design in mind?</h2>
           <p className="mt-3 max-w-md leading-relaxed text-cream">
             Send us your reference photo on WhatsApp, or bring it to the shop with your fabric. We’ll look at the cut, fit and finishing with you and give you an estimate.
+            {' '}{page === 'services' ? (
+              <Link href="/price-guide" className="font-semibold underline underline-offset-4">See approximate tailoring prices.</Link>
+            ) : (
+              <Link href="/services" className="font-semibold underline underline-offset-4">Explore our custom tailoring services.</Link>
+            )}
           </p>
         </div>
         <div className="grid gap-3 md:justify-self-end">

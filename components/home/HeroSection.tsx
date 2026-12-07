@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import Image from "next/image";
+import Link from "next/link";
 import { contentDefaults } from "@/data/editorial";
 import { ArrowRight, Scissors, CheckCircle2, Ruler, Sparkles } from "lucide-react";
 
@@ -105,9 +106,9 @@ export const HeroSection = ({ home, business }: { home: typeof contentDefaults.h
                   </p>
 
                   <div className="pt-5 border-t border-rose-soft/60 w-full text-center">
-                    <span className="text-[11px] font-sans font-semibold text-wine tracking-wider uppercase block">
+                    <Link href="/about#branches" aria-label="Visit our branches in Korattur, Chennai" className="text-[11px] font-sans font-semibold text-wine tracking-wider uppercase block underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-wine">
                       KORATTUR, CHENNAI
-                    </span>
+                    </Link>
                     <span className="text-[10px] text-charcoal-muted block mt-1.5">
                       {home.cardCaption}
                     </span>

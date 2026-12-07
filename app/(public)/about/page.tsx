@@ -35,15 +35,18 @@ export default async function AboutPage() {
         '@context': 'https://schema.org',
         '@graph': branches.map((branch) => {
           const url = origin + '/about#branch-' + branch.id;
+          const address = branch.address?.trim();
           return {
             '@type': 'LocalBusiness', '@id': url, url,
-            name: brand + ' — ' + branch.name,
+            name: brand,
+            alternateName: brand + ' — ' + branch.name,
+            parentOrganization: { '@id': origin + '/#organization' },
             telephone: callLink(branch.phone)?.slice(4),
             ...(branch.google_maps_url && { hasMap: branch.google_maps_url }),
-            address: {
+            ...(address && { address: {
               '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN',
-              ...(branch.address && { streetAddress: branch.address }),
-            },
+              streetAddress: address,
+            } }),
             areaServed: { '@type': 'Place', name: 'Korattur, Chennai' },
           };
         }),

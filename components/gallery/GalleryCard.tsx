@@ -28,7 +28,7 @@ export const GalleryCard: React.FC<GalleryCardProps> = ({
               src={item.imageUrl}
               alt={item.imagePlaceholderAlt}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 640px) calc((100vw - 72px) / 2), calc(100vw - 32px)"
               className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               loading="lazy"
             />

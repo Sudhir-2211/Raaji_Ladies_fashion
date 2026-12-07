@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { getPriceGuide } from '@/lib/public-catalogue';
@@ -14,7 +15,7 @@ export default async function PriceGuidePage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="font-serif text-4xl tracking-tight text-charcoal sm:text-6xl">Price Guide</h1>
           <p className="mt-4 max-w-xl leading-relaxed text-charcoal-light">
-            These are estimates for stitching and finishing fabric you bring. The final quote can vary from the listed range depending on the design, fabric, lining and detailing. We confirm the price at consultation.
+            These are estimates for <Link href="/services" className="text-wine underline underline-offset-4">stitching and finishing</Link> fabric you bring. The final quote can vary from the listed range depending on the design, fabric, lining and detailing. We confirm the price at consultation.
           </p>
           <ul aria-label="Tailoring prices" className="mt-8 divide-y divide-rose-soft border-y border-rose-soft">
             {prices.map(({ id, title, amount }) => (

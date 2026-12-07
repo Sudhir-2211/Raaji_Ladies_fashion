@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { serviceProcessImage, type ServiceCategory } from "@/data/servicesData";
+import { tailoringImageAlt } from "@/data/tailoringImages";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 
@@ -37,9 +38,9 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
             <div className="relative w-full h-full overflow-hidden">
               <Image
                 src={imageUrl}
-                alt=""
+                alt={tailoringImageAlt(imageUrl) ?? ""}
                 fill
-                sizes="(max-width: 1024px) 100vw, 55vw"
+                sizes="(min-width: 1024px) 550px, (min-width: 640px) calc(100vw - 106px), calc(100vw - 66px)"
                 className="object-cover motion-safe:group-hover:scale-[1.04] transition-transform duration-700 ease-raaji"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-charcoal/10 to-transparent z-0 opacity-40 group-hover:opacity-20 transition-opacity duration-500" />
@@ -49,6 +50,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
           <div className="absolute bottom-4 right-4 z-10">
             <Link
               href={category.galleryLink}
+              aria-label={'View Designs for ' + category.title}
               data-service-category={category.analyticsId ?? category.id}
               data-service-action="view_designs"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-wine text-xs font-bold shadow-md backdrop-blur-xs transition-all hover:scale-105"
@@ -109,6 +111,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ category }) => {
 
             <Link
               href={category.galleryLink}
+              aria-label={category.galleryLinkText + ' for ' + category.title}
               data-service-category={category.analyticsId ?? category.id}
               data-service-action="view_designs"
               className="group/btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-wine text-white text-xs font-semibold hover:bg-wine-dark transition-all shadow-sm w-full sm:w-auto"

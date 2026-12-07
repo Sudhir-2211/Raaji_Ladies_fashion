@@ -37,7 +37,7 @@ export function Footer({ branches, description, name, credit, analyticsId }: {
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/services">Explore services</Link></li>
               <li><Link href="/gallery">Browse design references</Link></li>
-              <li><Link href="/price-guide">View tailoring guidance</Link></li>
+              <li><Link href="/price-guide">View tailoring price estimates</Link></li>
             </ul>
           </div>
           <div>
@@ -47,7 +47,7 @@ export function Footer({ branches, description, name, credit, analyticsId }: {
                 const whatsapp = branch.whatsapp ? whatsappLink(branch.whatsapp) : undefined;
                 return (
                   <div key={branch.id} className="space-y-1.5">
-                    <p className="font-medium">{branch.name}</p>
+                    <Link href={'/about#branch-' + branch.id} className="inline-block font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-wine">{branch.name}</Link>
                     <a href={callLink(branch.phone)} {...contactTracking('phone_click', branch.id, 'footer')} className="flex items-center gap-2 hover:text-wine"><Phone className="size-3 text-wine" /> {branch.phone}</a>
                     {whatsapp && <a href={whatsapp} {...contactTracking('whatsapp_click', branch.id, 'footer')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-wine"><MessageSquare className="size-3 text-wine" /> WhatsApp</a>}
                     {branch.google_maps_url && <a href={branch.google_maps_url} {...contactTracking('directions_click', branch.id, 'footer')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-wine"><MapPin className="size-3 text-wine" /> View on Maps</a>}

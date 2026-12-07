@@ -22,7 +22,7 @@ export default async function ServicesPage() {
       <FabricMeterageGuide guidance={editorial.fabricGuidance} />
       <ServicesCatalogue services={services} />
       <ServiceJourneyStrip stages={mergeContent(contentDefaults.home, content.get('home')).dressMakingStages} />
-      <EstimateCallout />
+      <EstimateCallout page="services" />
     </>
   );
 }

@@ -21,10 +21,10 @@ export function siteOrigin() {
 }
 
 export const publicPages = {
-  '/': { title: 'Ladies Tailor in Korattur, Chennai', label: 'Home', description: 'Bring your fabric to Raaji Ladies Fashion for custom ladies tailoring in Korattur, Chennai. Explore blouse stitching, dress tailoring and our two branches.' },
+  '/': { title: 'Ladies Tailor in Korattur, Chennai', label: 'Home', description: 'Bring your own fabric to Raaji Ladies Fashion, a ladies tailor in Korattur, Chennai, for blouse stitching and custom dress tailoring. Visit either of our two shops.' },
   '/gallery': { title: 'Tailoring Designs and Blouse Gallery', label: 'Gallery', description: 'Browse bridal blouse, Aari work, embroidery, cutwork and designer blouse references for your tailoring consultation in Korattur, Chennai.' },
-  '/services': { title: 'Ladies Tailoring and Blouse Stitching in Korattur', label: 'Services', description: 'Explore custom blouse stitching, salwar and kurti tailoring, festive wear and saree finishing services in Korattur, Chennai.' },
-  '/price-guide': { title: 'Tailoring Price Guide in Korattur', label: 'Price Guide', description: 'See which fabric, cut and design choices affect stitching charges. Raaji Ladies Fashion confirms your tailoring price at consultation in Korattur.' },
+  '/services': { title: 'Custom Ladies Tailoring Services in Chennai', label: 'Services', description: 'Explore blouse stitching, Aari work, salwar and kurti tailoring, festive wear and saree finishing. Bring your fabric to our tailoring shops in Korattur, Chennai.' },
+  '/price-guide': { title: 'Tailoring Price Guide in Korattur', label: 'Price Guide', description: 'See approximate charges for blouse stitching and other tailoring in Korattur, Chennai. Your fabric, cut and detailing help determine the final quote at consultation.' },
   '/faq': { title: 'Tailoring Questions and Fabric Guidance', label: 'FAQ', description: 'Find answers about bringing your own fabric, using design references, getting measurements and discussing tailoring prices in Korattur.' },
   '/about': { title: 'About Our Korattur Tailoring Shop and Branches', label: 'About Us', description: 'Meet the Raaji Ladies Fashion team and find phone, WhatsApp and Maps links for both branches in Korattur, Chennai. Established in 2005.' },
 };

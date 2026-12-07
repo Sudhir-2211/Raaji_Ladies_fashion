@@ -4,6 +4,7 @@ import { GalleryGrid } from '@/components/gallery/GalleryGrid';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { EstimateCallout } from '@/components/layout/EstimateCallout';
 import { galleryItems, type GalleryItem } from '@/data/galleryData';
+import { tailoringImageAlt } from '@/data/tailoringImages';
 import { pageMetadata } from '@/lib/seo';
 import { contentDefaults, mergeContent } from '@/data/editorial';
 import { getContent, publicDatabase } from '@/utils/supabase/public-content';
@@ -23,13 +24,15 @@ async function getGallery(): Promise<GalleryItem[]> {
     if (error || !data) return galleryItems;
     for (const row of data) {
       const category = Array.isArray(row.categories) ? row.categories[0] : row.categories;
-      const title = row.title ?? category?.name ?? 'Tailoring design reference';
+      const title = row.title?.trim() || category?.name || 'Tailoring design reference';
       gallery.push({
         id: row.id, sampleCode: row.sample_code ?? 'REF-' + row.id.slice(0, 8).toUpperCase(),
         title, description: row.description ?? '', imageUrl: row.image_url,
         category: category?.slug ?? '', categoryId: category?.id, categoryLabel: category?.name ?? 'Tailoring designs',
         fabric: row.fabric ?? '', fabricBadge: row.fabric ?? '', occasion: row.occasion ?? '',
-        featureTag: category?.name ?? 'Design reference', imagePlaceholderAlt: row.alt_text ?? title, structuralHighlights: [],
+        featureTag: category?.name ?? 'Design reference',
+        imagePlaceholderAlt: row.alt_text?.trim() || tailoringImageAlt(row.image_url) || title,
+        structuralHighlights: [],
       });
     }
     if (data.length < pageSize) return gallery;
@@ -46,7 +49,7 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
       <GalleryHero title={editorial.galleryTitle} introduction={editorial.galleryIntroduction} />
       <StudioInspectionBar />
       <GalleryGrid dbItems={items} categoryParam={categoryParam} />
-      <EstimateCallout />
+      <EstimateCallout page="gallery" />
     </>
   );
 }
